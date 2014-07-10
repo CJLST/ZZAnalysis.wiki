@@ -1,4 +1,4 @@
-Removed:
+**Removed:**
 * JETs
     * All jets variables in mela are -999 (or -1)
 * Mu/Ele corrections (not sure they work with miniAOD format)
@@ -7,9 +7,9 @@ Removed:
     * is 1 a reasonable value??
 * BDT removed from eleFiller (mvaNonTrigV0 is not a PAT::EGamma member)
 
-Other remarks:
+**Other remarks:**
 * No requiremerents (apart from selection cuts) on leptons, just using the slimmedMuons/Electrons label from miniAOD
 
-Ongoing issues:
+**Ongoing issues:**
 * The analyzer crashes after ~100 events because of missing "prePathCounter". On the other hand, dumpUserData works just fine
-* Some events get the warning: "All preselection flags are false, either the data is too old or electrons were not preselected." Is it serious?
+* Some events get the warning: _"All preselection flags are false, either the data is too old or electrons were not preselected."_ Is it serious?
