@@ -13,5 +13,5 @@ Recipe to compile is in checkout_706.csh
 * No requiremerents (apart from selection cuts) on leptons, just using the slimmedMuons/Electrons label from miniAOD
 
 **Ongoing issues:**
-* The analyzer crashes after ~100 events because of missing "prePathCounter". On the other hand, dumpUserData works just fine
+* The analyzer crashes after ~100 events because of missing "prePathCounter". On the other hand, dumpUserData works just fine for all 9200 events
 * Some events get the warning: _"All preselection flags are false, either the data is too old or electrons were not preselected."_ Is it serious?
