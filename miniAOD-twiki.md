@@ -6,3 +6,6 @@ Removed:
     * this in ZCandidate filler as well, see l212
     * is 1 a reasonable value??
 * BDT removed from eleFiller (mvaNonTrigV0 is not a PAT::EGamma member)
+
+Other remarks:
+* No requiremerents (apart from selection cuts) on leptons, just using the slimmedMuons/Electrons label from miniAOD
