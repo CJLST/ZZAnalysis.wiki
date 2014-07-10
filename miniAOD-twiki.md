@@ -1,3 +1,5 @@
+Recipe to compile is in checkout_706.csh
+
 **Removed:**
 * JETs
     * All jets variables in mela are -999 (or -1)
