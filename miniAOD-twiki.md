@@ -3,7 +3,6 @@ Recipe to compile is in checkout_706.csh
 //RH marks the code pieces removed for running on minAOD
 
 Keep a look at the sync twiki here:
-
 https://twiki.cern.ch/twiki/bin/viewauth/CMS/ImplementationOfThe4lAnalysisFlowOnMiniAODs
 
 **Removed:**
