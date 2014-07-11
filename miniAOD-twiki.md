@@ -2,6 +2,10 @@ Recipe to compile is in checkout_706.csh
 
 //RH marks the code pieces removed for running on minAOD
 
+Keep a look at the sync twiki here:
+
+https://twiki.cern.ch/twiki/bin/viewauth/CMS/ImplementationOfThe4lAnalysisFlowOnMiniAODs
+
 **Removed:**
 * Mu/Ele corrections (not sure they work with miniAOD format)
 * Rho for Effetive area corrections forced to 1 as kt6PFJetsCentralNeutral and kt6PFJets are not available in the miniAOD event (move to dB correction?)
