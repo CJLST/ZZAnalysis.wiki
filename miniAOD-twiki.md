@@ -14,4 +14,5 @@ Recipe to compile is in checkout_706.csh
 
 **Ongoing issues:**
 * The analyzer crashes after ~100 events because of missing "prePathCounter". On the other hand, dumpUserData works just fine for all 9200 events
+    * it is because the lumisection changes (40->41)
 * Some events get the warning: _"All preselection flags are false, either the data is too old or electrons were not preselected."_ Is it serious?
