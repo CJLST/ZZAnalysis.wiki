@@ -17,3 +17,4 @@ Recipe to compile is in checkout_706.csh
 
 **Ongoing issues:**
 * Some events get the warning: _"All preselection flags are false, either the data is too old or electrons were not preselected."_ Is it serious?
+* the hCounters histogram is not filled properly
