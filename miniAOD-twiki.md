@@ -17,7 +17,7 @@ https://twiki.cern.ch/twiki/bin/viewauth/CMS/ImplementationOfThe4lAnalysisFlowOn
 **Other remarks:**
 * No requiremerents (apart from selection cuts) on leptons, just using the slimmedMuons/Electrons label from miniAOD
 * JETs
-    * Not cleaned, VBFCandidateJetSelector removed
+    * in VBFCandidateJetSelector looseJetID disabled (I think it is already requested by miniAOD format, but need TBC)
     * No uncOn4Vector information in pat::Jet, set to 0 everywhere
     * Can we use reco::PFJet instead of pat::Jet?
 * Changed SIP in muon, now done the same way as ele (should be fine)
