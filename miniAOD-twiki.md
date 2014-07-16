@@ -7,9 +7,10 @@ https://twiki.cern.ch/twiki/bin/viewauth/CMS/ImplementationOfThe4lAnalysisFlowOn
 
 **Removed:**
 * Mu/Ele corrections (not sure they work with miniAOD format)
-* Rho for Effetive area corrections forced to 1 as kt6PFJetsCentralNeutral and kt6PFJets are not available in the miniAOD event (move to dB correction?)
+* Rho for Effetive area corrections using fixedGridRhoFastjetAll instead of kt6PFJetsCentralNeutral and kt6PFJets
+    * move to dB correction?
+    * No value for 2015 yet, using 2012 ones
     * this in ZCandidate filler as well, see l212
-    * is 1 a reasonable value??
 * BDT removed from eleFiller (mvaNonTrigV0 is not a PAT::EGamma member)
 * prePathCounter not added anymore to Nevt_Gen in HZZ4lNtupleMaker (not working when lumisection changes)
 * FSR/Photons
