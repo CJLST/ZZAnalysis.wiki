@@ -22,8 +22,9 @@ https://twiki.cern.ch/twiki/bin/viewauth/CMS/ImplementationOfThe4lAnalysisFlowOn
     * No uncOn4Vector information in pat::Jet, set to 0 everywhere
     * Can we use reco::PFJet instead of pat::Jet?
 * Changed SIP in muon, now done the same way as ele (should be fine)
-* All events are generated in a state unknown to MCHistoryTool
-    * As a quick&dirt solution gen_unknown added to nevt_gen in HZZ4lNtupleMaker, must find some nicer way later on
 
 **Ongoing issues:**
 * Some events get the warning: _"All preselection flags are false, either the data is too old or electrons were not preselected."_ Is it serious?
+* All events are generated in a state unknown to MCHistoryTool
+    * As a quick&dirt solution gen_unknown added to nevt_gen in HZZ4lNtupleMaker, must find some nicer way later on
+    * Needs to be fixed as screws up the weights
