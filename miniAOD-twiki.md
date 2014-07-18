@@ -26,3 +26,4 @@ https://twiki.cern.ch/twiki/bin/viewauth/CMS/ImplementationOfThe4lAnalysisFlowOn
 **Ongoing issues:**
 * Some events get the warning: _"All preselection flags are false, either the data is too old or electrons were not preselected."_ Is it serious?
 * the hCounters histogram is not filled properly
+* the MC_weight variable is not filled (this is urgent!)
