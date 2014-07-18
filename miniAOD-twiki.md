@@ -14,6 +14,9 @@ https://twiki.cern.ch/twiki/bin/viewauth/CMS/ImplementationOfThe4lAnalysisFlowOn
 * BDT removed from eleFiller (mvaNonTrigV0 is not a PAT::EGamma member)
 * prePathCounter not added anymore to Nevt_Gen in HZZ4lNtupleMaker (not working when lumisection changes)
 * FSR/Photons
+* MCHistory: All events are generated in a state unknown to MCHistoryTool
+    * As a quick&dirt solution gen_unknown added to nevt_gen in HZZ4lNtupleMaker, must find some nicer way later on
+    * Needs to be fixed as screws up the weights
 
 **Other remarks:**
 * No requiremerents (apart from selection cuts) on leptons, just using the slimmedMuons/Electrons label from miniAOD
@@ -25,6 +28,3 @@ https://twiki.cern.ch/twiki/bin/viewauth/CMS/ImplementationOfThe4lAnalysisFlowOn
 
 **Ongoing issues:**
 * Some events get the warning: _"All preselection flags are false, either the data is too old or electrons were not preselected."_ Is it serious?
-* All events are generated in a state unknown to MCHistoryTool
-    * As a quick&dirt solution gen_unknown added to nevt_gen in HZZ4lNtupleMaker, must find some nicer way later on
-    * Needs to be fixed as screws up the weights
