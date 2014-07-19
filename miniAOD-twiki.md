@@ -25,4 +25,4 @@ https://twiki.cern.ch/twiki/bin/viewauth/CMS/ImplementationOfThe4lAnalysisFlowOn
 
 **Ongoing issues:**
 * Some events get the warning: _"All preselection flags are false, either the data is too old or electrons were not preselected."_ Is it serious?
-* Some Higgs candidates apparently have no daughter in MC history. How should we treat them?
+* 50% Higgs candidates apparently have no daughter in MC history. Moreover, with/without daughter Higgses are alternated in the event. Fishy. How should we treat them?
