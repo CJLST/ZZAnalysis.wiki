@@ -6,14 +6,14 @@ Keep a look at the sync twiki here (plots as well):
 https://twiki.cern.ch/twiki/bin/viewauth/CMS/ImplementationOfThe4lAnalysisFlowOnMiniAODs
 
 **Removed:**
-* Mu/Ele corrections (not sure they work with miniAOD format)
-* Rho for Effetive area corrections using fixedGridRhoFastjetAll instead of kt6PFJetsCentralNeutral and kt6PFJets
-    * move to dB correction?
-    * No value for 2015 yet, using 2012 ones
-    * this in ZCandidate filler as well, see l212
+* Mu/Ele scale corrections (not sure they work with miniAOD format)
+* Rho for electron effective area corrections using fixedGridRhoFastjetAll. Not clear if fixedGridRhoFastjetCentralNeutral should be used instead. (note: muons use deltabeta)
+    * Retune EA for electrons
+    * Try PF-weighted isolation, for both electrons and muons. cf: [Giovanni's implementation](https://github.com/gpetruc/cmg-cmssw/commit/37f6ec824d9c3f6d162ffa8e81e7fc9953850144#diff-d41d8cd98f00b204e9800998ecf8427e)
+    * iso Cuts to be retuned
 * BDT removed from eleFiller (mvaNonTrigV0 is not a PAT::EGamma member)
 * prePathCounter not added anymore to Nevt_Gen in HZZ4lNtupleMaker (not working when lumisection changes)
-* FSR/Photons
+* FSR/Photons removed (#define USE_FSR in ZCandidateFiller). CF recipe from Hengine
 
 **Other remarks:**
 * No requiremerents (apart from selection cuts) on leptons, just using the slimmedMuons/Electrons label from miniAOD
