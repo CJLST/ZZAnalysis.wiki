@@ -1,4 +1,4 @@
-Recipe to compile is in checkout_706.csh
+Recipe to compile is in checkout_70X.csh
 
 //RH marks the code pieces removed for running on minAOD
 
