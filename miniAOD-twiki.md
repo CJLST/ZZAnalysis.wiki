@@ -24,6 +24,7 @@ https://twiki.cern.ch/twiki/bin/viewauth/CMS/ImplementationOfThe4lAnalysisFlowOn
 * Changed SIP in muon, now done the same way as ele (should be fine)
 
 **Ongoing issues:**
-* Some events get the warning: _"All preselection flags are false, either the data is too old or electrons were not preselected."_ Is it serious?
+* Some events get the warning: _"All preselection flags are false, either the data is too old or electrons were not preselected."_ Is it serious? 
+This comes from [GsfElectron::ecalDriven()](https://cmssdt.cern.ch/SDT/lxr/source/DataFormats/EgammaCandidates/src/GsfElectron.cc?v=CMSSW_7_0_6#151), which is called in CompositeCandMassResolution.cc
 * 50% Higgs candidates apparently have no daughter in MC history. Moreover, with/without daughter Higgses are alternated in the event. Fishy. How should we treat them?
 * **ATTENTION**: as visible in the implementation twiki, lepton RECO efficiency is way too low. Nor FSR nor correction can explain this. The issue is in the GoodLeptons flag: only 34% Z candidates pass ZLEPTONSEL flag in the miniAOD, against 83% in the old powheg samples. This is more likely to me to be an issue with the ZISO requirements than with the isGood (isGood would have been noticed by lots of people by now)
