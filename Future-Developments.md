@@ -8,8 +8,8 @@ All have to be ported to the miniAOD branch.
  * Integrate q/g discriminant (different implementations in 5X and 7X)
    * How to use it to suppress g jets, anything smarter than a simple cut?
  * Clean jets with all good leptons
-   * Rationale: in WH, ZH, leptons are likely to also show up as jets 
-   * Need to check how this could affect truly VBF jets (?)
+    * Rationale: in WH, ZH, leptons are likely to also show up as jets. Also, doing this we can have a jet collection per event, and not per candidate, which greatly simplifies all the rest 
+    * Need to check how this could affect truly VBF jets. It's enough to show that the fraction of dijet events in VBF samples does not drop significantly.
 * **Candidate choice**
  * We should check fraction of 4-correct-lepton over events where all 4 are available *[NA, SC]*
    * Revive MC-truth association attached to the leptons (in EleFiller, MuFiller), or move therein the code in Simon's analyzer. In 7X, miniAOD have genParticleRef, but we should check if standard matching makes sense
