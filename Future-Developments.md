@@ -13,10 +13,10 @@ All have to be ported to the miniAOD branch.
 * **Candidate choice**
  * We should check fraction of 4-correct-lepton over events where all 4 are available *[NA, SC]*
    * Revive MC-truth association attached to the leptons (in EleFiller, MuFiller), or move therein the code in Simon's analyzer. In 7X, miniAOD have genParticleRef, but we should check if standard matching makes sense
- * Implement VH discriminants, and try the method proposed by JHU: choose by product of ggH*VBF*WH*ZH discriminants, where they apply. Not obvious how to hanldle 5l and 6l cases as they could both be WH or ZH with one lost or one fake leptons, or >6l cases. *[NA, SC]*
+ * Implement VH discriminants. Requires merging of Categorization branch. Then, try the method proposed by JHU: choose by product of ggH*VBF*WH*ZH discriminants, where they apply.  Not obvious then how to hanldle 5l and 6l cases as they could both be WH or ZH with one lost or one fake leptons, or >6l cases.  *[NA, SC]*
  * Any better criteria for leptonic VH, ttH? eg try to find a good W candidate with MET, or ways to tag the associated Z among on-shell pairs?
 * **Categorization**
- * ...
+ * Merge the branch Categorization into OnePathWorkflow
 * **Streamline Primary tree builder**
  * Add data/MC weights
  * Add sum-of-weights for product of all weights
