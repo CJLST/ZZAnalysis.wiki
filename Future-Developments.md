@@ -29,6 +29,9 @@ All have to be ported to the miniAOD branch.
  * Merge the branch Categorization into OnePathWorkflow [DONE]
  * Finalize proposal for new additional categories
 
+* **Other*
+ * Check the effect of kin fit on the Z1 (code is already in place)
+
 ### Technical developments in the CJLST code
 * **Streamline Primary tree builder**
  * Add data/MC weights
