@@ -28,8 +28,10 @@ All have to be ported to the miniAOD branch.
 * **Categorization**
  * Merge the branch Categorization into OnePathWorkflow [DONE]
  * Finalize proposal for new additional categories
+      * Simplest option could be to split dijet into VBF-enriched and VH, V->qq enriched categories, + a "lepton-tag" category
+      * Purity could be increased using e.g. q/g discriminant, W tag (l+MET transverse mass), b-tag, ...
 
-* **Other*
+* **Other**
  * Check the effect of kin fit on the Z1 (code is already in place)
 
 ### Technical developments in the CJLST code
