@@ -13,12 +13,13 @@ https://twiki.cern.ch/twiki/bin/viewauth/CMS/ImplementationOfThe4lAnalysisFlowOn
     * iso Cuts to be retuned
 * BDT removed from eleFiller (mvaNonTrigV0 is not a PAT::EGamma member)
 * prePathCounter not added anymore to Nevt_Gen in HZZ4lNtupleMaker (not working when lumisection changes)
-* FSR/Photons removed (#define USE_FSR in ZCandidateFiller). CF recipe from Hengine
+* FSR/Photons removed (#define USE_FSR in ZCandidateFiller). CF recipe from Hengne
 
 **Other remarks:**
 * No requiremerents (apart from selection cuts) on leptons, just using the slimmedMuons/Electrons label from miniAOD
 * JETs
     * in VBFCandidateJetSelector looseJetID disabled (I think it is already requested by miniAOD format, but need TBC)
+    * Jet energy scale correction removed (PFJetCorrector)
     * No uncOn4Vector information in pat::Jet, set to 0 everywhere
     * Can we use reco::PFJet instead of pat::Jet?
 * Changed SIP in muon, now done the same way as ele (should be fine)
