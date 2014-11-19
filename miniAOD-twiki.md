@@ -29,7 +29,7 @@ https://twiki.cern.ch/twiki/bin/viewauth/CMS/ImplementationOfThe4lAnalysisFlowOn
     * No uncOn4Vector information in pat::Jet, set to 0 everywhere
     * Can we use reco::PFJet instead of pat::Jet?
 * Changed SIP in muon, now done the same way as ele (should be fine)
-
+* for some reason affecting miniAOD only and not giacomo_miniAOD: I had to set SIP[i] = leptons[i]+"SIP" in hzz4lntuplemaker, otherwise lepton SIP is set to 0. (possibly I hardcoded it in some plugin?)
 **Ongoing issues:**
 * Some events get the warning: _"All preselection flags are false, either the data is too old or electrons were not preselected."_ Is it serious? 
 This comes from [GsfElectron::ecalDriven()](https://cmssdt.cern.ch/SDT/lxr/source/DataFormats/EgammaCandidates/src/GsfElectron.cc?v=CMSSW_7_0_6#151), which is called in CompositeCandMassResolution.cc. It seems that  passingMvaPreselection() is always false. Probably the ecalDriven() should check for passingPflowPreselection() as well? cf. https://cmssdt.cern.ch/SDT/lxr/source/DataFormats/EgammaCandidates/interface/GsfElectron.h?v=CMSSW_7_0_6#622
