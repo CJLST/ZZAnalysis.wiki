@@ -35,3 +35,4 @@ https://twiki.cern.ch/twiki/bin/viewauth/CMS/ImplementationOfThe4lAnalysisFlowOn
 * Some events get the warning: _"All preselection flags are false, either the data is too old or electrons were not preselected."_ Is it serious? 
 This comes from [GsfElectron::ecalDriven()](https://cmssdt.cern.ch/SDT/lxr/source/DataFormats/EgammaCandidates/src/GsfElectron.cc?v=CMSSW_7_0_6#151), which is called in CompositeCandMassResolution.cc. It seems that  passingMvaPreselection() is always false. Probably the ecalDriven() should check for passingPflowPreselection() as well? cf. https://cmssdt.cern.ch/SDT/lxr/source/DataFormats/EgammaCandidates/interface/GsfElectron.h?v=CMSSW_7_0_6#622
 * 50% Higgs candidates apparently have no daughter in MC history. Moreover, with/without daughter Higgses are alternated in the event. Fishy. How should we treat them?
+* FSR is not applied to electrons for some unknown reason. TBC with Hengne, as I can't find any culprit in the CJLST code
