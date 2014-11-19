@@ -1,3 +1,9 @@
+The onepathWorkflow/miniAOD implementation is now READY :) (with the caveats below, that affects both giacomo_miniAOD and miniAOD)
+
+Use the giacomo_miniAOD for the old (legacy) workflow
+
+Use the miniAOD branch for the onepath workflow
+
 Recipe to compile is in checkout_70X.csh
 
 //RH marks the code pieces removed for running on minAOD
