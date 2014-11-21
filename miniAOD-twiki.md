@@ -40,7 +40,7 @@ This comes from [GsfElectron::ecalDriven()](https://cmssdt.cern.ch/SDT/lxr/sourc
 **Notes on releases**
 **Release 7_2_0**
 * Same recipe as 70x
-*To run 70X please refer to commit 09ec92b1318eca8e1f018260a46748b4eacd56a9
+* To run 70X please refer to commit 09ec92b1318eca8e1f018260a46748b4eacd56a9
 * in ntupleProducer.cc
     * ele mva changed to mva_Isolated
     * trackerExpectedHitsInner not available anymore, changed to valid/lost hits (also in EleFiller,MasterPy)
