@@ -12,7 +12,7 @@ In order to run synchronization as described in [the sync wiki page](https://twi
 Note that categorization is computed by the script based on the information stored in the tree. This is based on the code in [AnalysisStep/interface/Category.h](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/interface/Category.h). Please check `synchronizerCR.py` to see how it is called.
 
 # Processing samples
-A list of samples to be processed is maintained in the file [AnalysisStep/test/prod/PRODUCTION.md](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/PRODUCTION.md).
+A list of samples to be processed is maintained in the file [AnalysisStep/test/prod/samples_2015.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2015.csv).
 
 Starting from this list, some scripts are available to process all samples on the CERN batch system  [here](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/PRODUCTION.md).
 
