@@ -1,10 +1,11 @@
 # General information
 
-The current development branch is miniAOD_74X, and is intended to be used in CMSSW_7_4_7.
+Information on checking out the package is given in the [project main page](https://github.com/CJLST/ZZAnalysis).
 
 Steering of the canidate building code is controlled by a single .py file, [AnalysisStep/test/MasterPy/ZZ4lAnalysis.py](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/MasterPy/ZZ4lAnalysis.py), which contains all cuts and selection criteria. This .py produces a transient collection of CompositeCandidates, which contains ZZ candidates passing the full selection, with additional information attached as userFloats.
 
 Information from this collection can be collected with standard CMSSW analysis modules, either to fill histograms directly or to fill trees with more compact information. A simple tree builder is implemented in [AnalysisStep/test/Ntuplizers/HZZ4lNtupleMaker.cc](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/Ntuplizers/HZZ4lNtupleMaker.cc). 
+The standard configuration of the tree builder is given in [AnalysisStep/test/analyzer.py](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/anayzer.py).
 
 # Synchronization
 In order to run synchronization as described in [the sync wiki page](https://twiki.cern.ch/twiki/bin/viewauth/CMS/HiggsZZ4l2015Sync), the file [AnalysisStep/test/analyzer_7XSync.py](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/analyzer_7XSync.py) can be run interactively. This produces one tree (ZZ4lAnalysis.root). The script AnalysisStep/test/synchronizer.py runs on the tree and produces the synchronization file. A second script `synchronizerCR.py` produces sync files for CRs (DY sync samples should be selected, and filling of CRs must be activated in analyzer_7XSync.py for this purpose).
@@ -14,5 +15,4 @@ Note that categorization is computed by the script based on the information stor
 # Processing samples
 A list of samples to be processed is maintained in the file [AnalysisStep/test/prod/samples_2015.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2015.csv).
 
-Starting from this list, some scripts are available to process all samples on the CERN batch system  [here](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/PRODUCTION.md).
-
+Starting from this list, some scripts are available to process all samples on the CERN batch system. For details see the [Submitting Jobs page](SubmittingJobs).
