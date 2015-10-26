@@ -7,20 +7,27 @@ One can comment lines to select which samples to run on.
 
 ### Steps:
 
-1. create the jobs:
+Create the jobs:
 ```
 batch.py -o PT13TeV samples_2015.csv 
 
 ```
 
-2. Submit the jobs (from lxplus; does not work from private machines):
+Submit the jobs (from lxplus; does not work from private machines):
 
 ```
 cd PT13TeV
 resubmit.csh
 ```
 
-Once jobs are done, from the same folder:
+You can check how many jobs are running or pending with:
+
+```
+bjobs | grep -c RUN
+bjobs | grep -c PEND
+```
+
+Once the jobs are done, from the same folder:
 
 ```
 checkProd.csh
