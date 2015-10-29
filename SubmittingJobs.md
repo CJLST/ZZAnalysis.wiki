@@ -39,7 +39,7 @@ resubmit.csh
 checkProd.csh
 ```
 
-Once all jobs are finished, log in to lxcms03, and run the following script (still from the PT13TeV/ folder) to move the trees to the standard path and add all chunks:
+Once all jobs are finished, log in to lxcms03, and run the following script (still from the PT13TeV folder) to move the trees to the standard path and add all chunks:
 ```
 moveTrees.csh <YYMMDD>
 ```
