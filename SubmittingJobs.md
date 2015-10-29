@@ -39,27 +39,13 @@ resubmit.csh
 checkProd.csh
 ```
 
-Once all jobs are finished, copy all trees to the standard path on lxcms03:
+Once all jobs are finished, log in to lxcms03, and run the following script (still from the PT13TeV/ folder) to move the trees to the standard path and add all chunks:
 ```
-export TREESET=<YYMMDD>
-mkdir /data3/Higgs/${TREESET}
-mv AAAOK /data3/Higgs/${TREESET}/PT13TeV
+moveTrees.csh <YYMMDD>
 ```
+(This takes a while.)
+After this operation, all the hadd’ed trees are located in /data3/Higgs/<YYMMDD>
 
-Add all chunks:
-
-```
-cd /data3/Higgs/${TREESET}
-haddChunks.py PT13TeV | tee haddlog_PRODFSR.txt
-```
-This takes a while. 
-
-Now move the job directories aside:
-```
-mkdir Chunks
-mv *Chunk* Chunks/
-```
-(These archiving steps should probably be automated with a script...)
 
 # Notes for advanced usage
 ### CSV file field specification
