@@ -1,39 +1,28 @@
 
-TO REPRODUCE THE MASS FITS IN DIFFERENT SAMPLES/CATEGORIES
-
-
+TO REPRODUCE THE SIMULTANOEUS MASS FITS IN DIFFERENT SAMPLES/CATEGORIES
 
 A.The command line Signal Resonace Shape with no bkg(tail part)
 
         1.  root -l
         2.  .x lib.C
-        3.  .L fitSignalShape.C++
-        4.  all(0,0,1)
-The order of the Arguments of all(channels,Category, Sample)
+        3.  .L fitSignalShapeSimul.C++
+        4.  all(0,0,0,1)
+The order of the Arguments of all(Categorization Type ,channels,Category, Sample)
+        Categorization Type = (0=Moriond, 1=RunII)
         channels(0=4mu,1=4e,2=2e2mu)
-        Category(0=Untagged,
-                 1=1-jet tagged
-                 2=VBF tagged
-                 3=VH-leptonic tagged
-                 4=VH-hadronic tagged
-                 5=ttH tagged)
-        Sample(1=ggH , 2=VBFH125 , 3= WplusH125, 4=WminusH125, 5=ttH125 )
+        Category(0=Untagged, 1=VBF-like) ->for Moriond
+        Category(0=Untagged,1=1-jet tagged,2=VBF tagged, 3=VH-leptonic tagged, 4=VH-hadronic tagged
+                 5=ttH tagged) -> for RunII
+        Sample(1=ggH , 2=VBFH125 , 3= ZH, 4=WH, 5=ttH125 )
 
-B.The command line Signal Resonace Shape with Chebyshev bkg(tail part)
+B.The command line for  fitSignalContinumShapeSimul.C Shape with Chebyshev Poly(tail part)
 
         1.  root -l
         2.  .x lib.C
         3.  .L fitSignalShape.C++
-        4.  all(0,0,1)
-The order of the Arguments of all(channels,Category, Sample)
-        channels(0=4mu,1=4e,2=2e2mu)
-        Category(0=Untagged,
-                 1=1-jet tagged
-                 2=VBF tagged
-                 3=VH-leptonic tagged
-                 4=VH-hadronic tagged
-                 5=ttH tagged)
-        Sample(1=ZH125 , 2= WplusH125, 3=WminusH125, 4=ttH125)
+        4.  all(0,0,0,3)
+         
+         Sample(3= ZH, 4=WH, 5=ttH125 )
 
-Note: You have to run fitSignalShape.C before fitSignalContinuumShape.C for the resonance parameters.
+Note: You have to run fitSignalShapeSimul.C before fitSignalContinuumShapeSimul.C for the resonance parameters.
 ~                                                                
