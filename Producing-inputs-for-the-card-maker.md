@@ -12,17 +12,17 @@ Then run it with
 This creates:
 * a ROOT file storing the expected yields for all possible samples, final states and categories, 
 * another ROOT file containing parameterization of signal yields as a function of mH, 
-* the fragments (YAML files) that will then be fed to the datacard builder (for now they are put in the YieldFiles/ directory).
+* the important part: the fragments (YAML files) that will then be fed to the datacard builder (for now they are put in the YieldFiles/ directory).
 
-As the first step is time-consuming, you can skip it the second time you run the macro, doing:
+Producing the first file is time-consuming, but once it is done, this step can be skipped by adding option (0):
 
     root -l -q -b prepareYields.C++(0)
 
 ### Signal shapes
 
-TO REPRODUCE THE SIMULTANOEUS MASS FITS IN DIFFERENT SAMPLES/CATEGORIES
+TO REPRODUCE THE SIMULTANEOUS MASS FITS IN DIFFERENT SAMPLES/CATEGORIES
 
-A.The command line Signal Resonace Shape with no bkg(tail part)
+A.The command line Signal Resonance Shape with no bkg (tail part)
 
         1.  root -l
         2.  .x lib.C
@@ -36,7 +36,7 @@ The order of the Arguments of all(Categorization Type ,channels,Category, Sample
                  5=ttH tagged) -> for RunII
         Sample(1=ggH , 2=VBFH125 , 3= ZH, 4=WH, 5=ttH125 )
 
-B.The command line for  fitSignalContinumShapeSimul.C Shape with Chebyshev Poly(tail part)
+B.The command line for  fitSignalContinumShapeSimul.C Shape with Chebyshev Poly (tail part)
 
         1.  root -l
         2.  .x lib.C
