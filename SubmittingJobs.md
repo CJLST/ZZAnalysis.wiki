@@ -1,15 +1,19 @@
 # Submitting jobs
 
-A list of samples to be processed is maintained in the file [AnalysisStep/test/prod/samples_2015.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2015.csv).
-This file specifies the name assigned to the sample, cross section, BR, dataset name, the number of files per job, and additional customization for each sample (JSONs, special parameters, etc); see below for more details.
+A list of samples to be processed is maintained in the files:
+* [AnalysisStep/test/prod/samples_2015.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2016.csv) (data), [AnalysisStep/test/prod/samples_2016mc_miniaod_v1.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2016mc_miniaod_v1.csv) (MINIAOD v1)
+* [AnalysisStep/test/prod/samples_2016mc_miniaod_v1.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2016mc_miniaod_v2.csv) (MINIAOD v2) 
+* [AnalysisStep/test/prod/samples_2016mc_anomalous_miniaod_v2.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2016mc_anomalous_miniaod_v2.csv) (non-SM samples)
+
+These files specify the name assigned to the sample, cross section, BR, dataset name, the number of files per job, and additional customization for each sample (JSONs, special parameters, etc); see below for more details.
 
 One can comment lines to select which samples to run on.
 
-### Steps:
+### Steps for a full production:
 
-Create the jobs:
+Create the jobs 
 ```
-batch.py -o PT13TeV samples_2015.csv 
+batch.py -o PT13TeV samples_2016.csv 
 ```
 
 Submit the jobs (from lxplus; does not work from private machines):
@@ -30,7 +34,7 @@ checkProd.csh
 ```
 This checks all jobs and moves all those which finished correctly to a subfolder named AAAOK.
 
-A failure rate of ~2% is normal due to transient problem with working nodes. To resubmit failed jobs (repeat until all jobs succeed):
+A failure rate of ~2% is normal due to transient problem with working nodes. To resubmit failed jobs (repeat until all jobs succeed for data; a small fraction of failures is acceptable for MC):
 
 ```
 cleanup.csh
