@@ -1,8 +1,9 @@
 # Submitting jobs
 
 A list of samples to be processed is maintained in the files:
-* [AnalysisStep/test/prod/samples_2015.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2016.csv) (data), [AnalysisStep/test/prod/samples_2016mc_miniaod_v1.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2016mc_miniaod_v1.csv) (MINIAOD v1)
-* [AnalysisStep/test/prod/samples_2016mc_miniaod_v1.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2016mc_miniaod_v2.csv) (MINIAOD v2) 
+* [AnalysisStep/test/prod/samples_2015.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2016.csv) (data)
+* [AnalysisStep/test/prod/samples_2016mc_miniaod_v1.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2016mc_miniaod_v1.csv) (MINIAOD v1)
+* [AnalysisStep/test/prod/samples_2016mc_miniaod_v2.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2016mc_miniaod_v2.csv) (MINIAOD v2) 
 * [AnalysisStep/test/prod/samples_2016mc_anomalous_miniaod_v2.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2016mc_anomalous_miniaod_v2.csv) (non-SM samples)
 
 For 2015 data and MC, all samples are in the file samples_2015.csv.
