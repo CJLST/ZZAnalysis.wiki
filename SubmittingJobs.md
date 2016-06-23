@@ -5,30 +5,33 @@ A list of samples to be processed is maintained in the files:
 * [AnalysisStep/test/prod/samples_2016mc_miniaod_v1.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2016mc_miniaod_v2.csv) (MINIAOD v2) 
 * [AnalysisStep/test/prod/samples_2016mc_anomalous_miniaod_v2.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2016mc_anomalous_miniaod_v2.csv) (non-SM samples)
 
+For 2015 data and MC, all samples are in the file samples_2015.csv.
+
 These files specify the name assigned to the sample, cross section, BR, dataset name, the number of files per job, and additional customization for each sample (JSONs, special parameters, etc); see below for more details.
 
 One can comment lines to select which samples to run on.
 
 ### Steps for a full production:
 
-Create the jobs 
+1. Create the job scripts (for example, the 2016 MCs):
 ```
-batch.py -o PT13TeV samples_2016.csv 
+batch.py samples_2016mc_miniaod_v2.csv 
 ```
+The job scripts are creaded in a folder named PROD_\<name_of_csv_file\>, eg. PROD_samples_2016mc_miniaod_v2 in this case.
 
-Submit the jobs (from lxplus; does not work from private machines):
+2. Submit the jobs (from lxplus; does not work from private machines):
 ```
-cd PT13TeV
+cd PROD_samples_2016mc_miniaod_v2
 resubmit.csh
 ```
 
-Check how many jobs are still running or pending:
+3. Check how many jobs are still running or pending:
 ```
 bjobs | grep -c RUN
 bjobs | grep -c PEND
 ```
 
-Once the jobs are done, from the same folder:
+4. Once the jobs are done, from the same folder:
 ```
 checkProd.csh
 ```
@@ -43,13 +46,13 @@ resubmit.csh
 checkProd.csh
 ```
 
-Once all jobs are finished, log in to lxcms03, and run the following script (still from the PT13TeV folder) to move the trees to the standard path and add all chunks:
+4. Once all jobs are finished, log in to lxcms03, and run the following script (still from the PT13TeV folder) to move the trees to the standard path and add all chunks:
 ```
 moveTrees.csh <YYMMDD>
 ```
 (This takes a while.)
 
-After this operation, all the hadd’ed trees are located in /data3/Higgs/\<YYMMDD\>
+After this operation, all the hadd’ed trees are located in /data3/Higgs/\<YYMMDD\>.
 
 
 # Notes for advanced usage
