@@ -47,13 +47,13 @@ resubmit.csh
 checkProd.csh
 ```
 
-4. Once all jobs are finished, log in to lxcms03, and run the following script (still from the PT13TeV folder) to move the trees to the standard path and add all chunks:
+4. Once all jobs are finished, log in to lxcms03, and run the following script (from the submission folder) to move the trees to the standard path and add all chunks:
 ```
 moveTrees.csh <YYMMDD>
 ```
 (This takes a while.)
 
-After this operation, all the hadd’ed trees are located in /data3/Higgs/\<YYMMDD\>.
+After this operation, all the hadd’ed trees are located in /data3/Higgs/\<YYMMDD\> and accessible via xrootd at root://lxcms03//data/Higgs/\<YYMMDD\> .
 
 
 # Notes for advanced usage
