@@ -77,11 +77,11 @@ The scripts submits all jobs through bsub. In addition:
 ### checkProd.csh and handling of failures 
 The checkProd.csh script checks the cmsRun exit status (that is recorded in the exitStatus.txt file) and the validity of the root file after its copied it back to AFS. 
 
-It can be safely run even while jobs are still running; jobs folders are moved only when they are fiully completed.
+It **can be safely run even while jobs are still running**; jobs folders are moved only when they are fully completed.
 
-In addition, if "mf" is specified as argument, the scripts move jobs that failed with cmsRun exit status !=0 to a folder named AAAFAIL. These can be resubmitted with the usual scheme (cd in, cleanup, resubmit). *Be careful not to resubmit jobs that are already running!!* [FIXME: add protection in resubmit.csh, eg to abort if one "jobid" file is found in any of the job folders]. 
+In addition, if "mf" is specified as argument, the scripts move jobs that failed with cmsRun exit status !=0 to a folder named AAAFAIL. These can be resubmitted with the usual scheme (cd in, cleanup, resubmit); but it's a good idea to rename the folder beforehand (eg mv AAAFAIL AAARESUB1) if other jobs are still pending (otherwise rerunning checkProd.csh mf will add more failed job to the same directory.  *Be careful not to resubmit jobs that are already running!!* There is currently no protection against this. 
 
-Note that this does not catch all failures as some job fail without reporting an exit status !=0. [FIXME: could override the exit status value in case failures are found in the final checks over the root file]
+Note that checkProd.csh does not catch all possible failures, as some job fail without reporting an exit status !=0.
 
 Some additional notes:
 *   Sometimes jobs get stuck in the processing nodes. This can be checked with bjobs -l <jobid> - if job is running since a lot of time but appears to be idle (check e.g. IDLE_FACTOR), it's probably best to kill it; wait that bjobs reports it as finished (can take a while), and resubmit it. 
