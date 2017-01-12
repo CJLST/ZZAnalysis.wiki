@@ -22,8 +22,10 @@ The job scripts are creaded in a folder named PROD_\<name_of_csv_file\>, eg. PRO
 2. Submit the jobs (from lxplus; does not work from private machines):
 ```
 cd PROD_samples_2016mc_miniaod_v2
+voms-proxy-init --voms cms
 resubmit.csh
 ```
+(the voms-proxy-init command is used to get a grid proxy, which is necessary to access samples which do not reside at CERN. It is not necessary for samples that are available on EOS at CERN.)
 
 3. Check how many jobs are still running or pending:
 ```
