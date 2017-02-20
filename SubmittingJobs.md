@@ -14,47 +14,54 @@ One can comment lines to select which samples to run on.
 ### Steps for a full production:
 
 1. Create the job scripts (for example, the 2016 MCs):
-```
-batch.py samples_2016mc_miniaod_v2.csv 
-```
-The job scripts are creaded in a folder named PROD_\<name_of_csv_file\>, eg. PROD_samples_2016mc_miniaod_v2 in this case.
+    ```
+    batch.py samples_2016mc_miniaod_v2.csv 
+    ```
+    The job scripts are creaded in a folder named PROD_\<name_of_csv_file\>, eg. PROD_samples_2016mc_miniaod_v2 in this case.
 
 2. Submit the jobs (from lxplus; does not work from private machines):
-```
-cd PROD_samples_2016mc_miniaod_v2
-voms-proxy-init --voms cms
-resubmit.csh
-```
-(the voms-proxy-init command is used to get a grid proxy, which is necessary to access samples which do not reside at CERN. It is not necessary for samples that are available on EOS at CERN.)
+    ```
+    cd PROD_samples_2016mc_miniaod_v2
+    voms-proxy-init --voms cms
+    resubmit.csh
+    ```
+    (the voms-proxy-init command is used to get a grid proxy, which is necessary to access samples which do not reside at CERN. It is not necessary for samples that are available on EOS at CERN.)
 
 3. Check how many jobs are still running or pending:
-```
-bjobs | grep -c RUN
-bjobs | grep -c PEND
-```
+    ```
+    bjobs | grep -c RUN
+    bjobs | grep -c PEND
+    ```
 
 4. Once the jobs are done, from the same folder:
-```
-checkProd.csh
-```
-This checks all jobs and moves all those which finished correctly to a subfolder named AAAOK.
+    ```
+    checkProd.csh
+    ```
+    This checks all jobs and moves all those which finished correctly to a subfolder named AAAOK.
+    
+    A failure rate of ~2% is normal due to transient problem with working nodes. To resubmit failed jobs (repeat until all     jobs succeed for data; a small fraction of failures is acceptable for MC):
+    
+    ```
+    cleanup.csh
+    resubmit.csh
+    # wait all jobs to finish
+    checkProd.csh
+    ```
 
-A failure rate of ~2% is normal due to transient problem with working nodes. To resubmit failed jobs (repeat until all jobs succeed for data; a small fraction of failures is acceptable for MC):
+4. Once all jobs are finished, the trees for the different jobs need to be hadded. This can be either done locally (for private tests and production) or into a standard storage for a central production
 
-```
-cleanup.csh
-resubmit.csh
-# wait all jobs to finish
-checkProd.csh
-```
-
-4. Once all jobs are finished, log in to lxcms03, and run the following script (from the submission folder) to move the trees to the standard path and add all chunks:
-```
-moveTrees.csh <YYMMDD>
-```
-(This takes a while.)
-
-After this operation, all the hadd’ed trees are located in /data3/Higgs/\<YYMMDD\> and accessible via xrootd at root://lxcms03//data/Higgs/\<YYMMDD\> .
+    * for local adding, run in the same directory:
+        
+        ```
+        haddChunks.py AAAOK
+        ```
+    * For a central production: log in to lxcms03, and run the following script (from the submission folder) to move the     trees to the standard path and add all chunks:
+        
+        ```
+        moveTrees.csh <YYMMDD>
+        ```
+        (This takes a while.)
+        After this operation, all the hadd’ed trees are located in /data3/Higgs/\<YYMMDD\> and accessible via xrootd at root://lxcms03//data/Higgs/\<YYMMDD\> .
 
 
 # Notes for advanced usage
