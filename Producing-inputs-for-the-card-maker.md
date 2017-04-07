@@ -35,15 +35,17 @@ The order of the Arguments of all(Categorization Type ,channels,Category, Sample
         Category(0=Untagged,1=VBF 1-jet tagged,2=VBF 2-jet tagged, 3=VH-leptonic tagged, 4=VH-hadronic tagged
                  5=ttH tagged) -> ICHEP2k16
         Category(0=Untagged,1=VBF 1-jet tagged,2=VBF 2-jet tagged, 3=VH-leptonic tagged, 4=VH-hadronic tagged
-                 5=ttH tagged, 6= VHMET tagged) -> Moriond2k17
+                 5=ttH tagged, 6= VHMET tagged) -> Moriond2017
         Sample(1=ggH , 2=VBFH125 , 3= ZH, 4=WH, 5=ttH)
 
-B.The command line for  fitSignalContinumShapeSimul.C Shape with Chebyshev Poly (tail part)
+B.The command line for  fitSignalContinumShapeSimul.C Shape with Landau (tail part)
 
         1.  root -l
         2.  .x lib.C
-        3.  .L fitSignalShape.C++
-        4.  all(0,0,0,3)
+        3.  .L fitSignalContinumShapeSimul.C++
+        4.  all(2,x,y,z,w)    
+            x=0,1,2(final states)  y=0,1,2,3,4,5,6 (Category) z=3,4,5(Samples ZH,WH,ttH)  
+            w=1,2(1 for VH_lep, 2=VH_had and 0 for everything else.)
          
          Sample(3= ZH, 4=WH, 5=ttH125 )
 
