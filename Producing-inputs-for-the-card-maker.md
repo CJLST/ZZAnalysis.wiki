@@ -16,7 +16,7 @@ This creates:
 
 Producing the first file is time-consuming, but once it is done, this step can be skipped by adding option (0):
 
-    root -l -q -b prepareYields.C++(0)
+    root -l -q -b "prepareYields.C++(0)"
 
 ### Signal shapes
 
