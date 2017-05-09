@@ -29,14 +29,13 @@ A.The command line Signal Resonance Shape with no bkg (tail part)
         3.  .L fitSignalShapeSimul.C++
         4.  all(0,0,0,1)
 The order of the Arguments of all(Categorization Type ,channels,Category, Sample)
-        Analysis Type = (0=Moriond2k16, 1=ICHEP2k16, 2=Moriond2k17)
-        channels(0=4mu,1=4e,2=2e2mu)
-        Category(0=Untagged, 1=VBF-like) ->for Moriond2k16
-        Category(0=Untagged,1=VBF 1-jet tagged,2=VBF 2-jet tagged, 3=VH-leptonic tagged, 4=VH-hadronic tagged
-                 5=ttH tagged) -> ICHEP2k16
-        Category(0=Untagged,1=VBF 1-jet tagged,2=VBF 2-jet tagged, 3=VH-leptonic tagged, 4=VH-hadronic tagged
-                 5=ttH tagged, 6= VHMET tagged) -> Moriond2017
-        Sample(1=ggH , 2=VBFH125 , 3= ZH, 4=WH, 5=ttH)
+* **Analysis Type**: (0=Moriond2k16, 1=ICHEP2k16, 2=Moriond2k17)
+* **Channels**: (0=4mu,1=4e,2=2e2mu)
+* **Category**: 
+  * for **Moriond2k16**: (0=Untagged, 1=VBF-like) 
+  * **ICHEP2k16**: (0=Untagged,1=VBF 1-jet tagged,2=VBF 2-jet tagged, 3=VH-leptonic tagged, 4=VH-hadronic tagged, 5=ttH tagged) 
+  * **Moriond2017**: (0=Untagged,1=VBF 1-jet tagged,2=VBF 2-jet tagged, 3=VH-leptonic tagged, 4=VH-hadronic tagged, 5=ttH tagged, 6= VHMET tagged) 
+* **Sample**: (1=ggH , 2=VBFH125 , 3= ZH, 4=WH, 5=ttH)
 
 B.The command line for  fitSignalContinumShapeSimul.C Shape with Landau (tail part)
 
