@@ -35,7 +35,7 @@ The order of the Arguments of all(Categorization Type ,channels,Category, Sample
   * for **Moriond2k16**: (0=Untagged, 1=VBF-like) 
   * **ICHEP2k16**: (0=Untagged,1=VBF 1-jet tagged,2=VBF 2-jet tagged, 3=VH-leptonic tagged, 4=VH-hadronic tagged, 5=ttH tagged) 
   * **Moriond2017**: (0=Untagged,1=VBF 1-jet tagged,2=VBF 2-jet tagged, 3=VH-leptonic tagged, 4=VH-hadronic tagged, 5=ttH tagged, 6= VHMET tagged) 
-* **Sample**: (1=ggH , 2=VBFH125 , 3= ZH, 4=WH, 5=ttH)
+* **Sample**: (1=ggH , 2=VBFH125)
 
 B.The command line for  fitSignalContinumShapeSimul.C Shape with Landau (tail part)
 
@@ -43,10 +43,27 @@ B.The command line for  fitSignalContinumShapeSimul.C Shape with Landau (tail pa
         2.  .x lib.C
         3.  .L fitSignalContinumShapeSimul.C++
         4.  all(2,x,y,z,w)    
-            x=0,1,2(final states)  y=0,1,2,3,4,5,6 (Category) z=3,4,5(Samples ZH,WH,ttH)  
-            w=1,2(1 for VH_lep, 2=VH_had and 0 for everything else.)
-         
-         Sample(3= ZH, 4=WH, 5=ttH125 )
 
+With: 
+
+* x = 0,1,2 (Final State)  
+* y = 0,1,2,3,4,5,6 (Category) 
+* z = 3,4,5 (Samples 3 = ZH, 4 = WH, 5 = ttH125) 
+* w = 1,2 (1 for VH_lep, 2=VH_had, and 0 for everything else) 
+         
 Note: You have to run fitSignalShapeSimul.C before fitSignalContinuumShapeSimul.C for the resonance parameters.
-~                                                                
+
+### Data obs inputs
+
+To reproduce data obs input files run the Data.C macro, which is located in test/CombInputs.
+
+        1.  root -l
+        2.  .x lib.C
+        3.  .L Data.C++
+        4.  all(2,x,y,1) 
+
+With:
+
+* x = 0,1,2 (Final State: 0 = 4mu, 1 = 4e, 2 = 2e2mu)
+* y = 0,1,2,3,4,5,6 (Category)
+                                                                 
