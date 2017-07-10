@@ -1,17 +1,29 @@
 # For 2017 data taking (under development)
+Use CMSSW_9_2_3_patch2
 
-Use CMSSW_9_2_0_patch3.
-
-Removed:
-   * electron scale and smearing corrections
-   * MET recipe
-
-Skip: 
-   * muon effective areas
-   * Electron effective areas?
-
+## Code updates
+Removed from checkout_9X.csh :
+* electron scale and smearing corrections
+* MET recipe
 To be updated:
-   * KaMuKa
+* KaMuKa
+
+## Processing
+* Skip corrections from processing: muon corrections, electron corrections, JEC, JER, MET corrections. This is set by these variables in the csv file:<br>
+  `ADDLOOSEELE=False;LEPTON_SETUP=2017;ELECORRTYPE=None;ELEREGRESSION=None;APPLYMUCORR=False;APPLYJER=False;APPLYJEC=False;RECORRECTMET=False;APPLYTRIG=False`<br>
+  (before activating any of those, the corresponding configuration for LEPTON_SETUP=2017 must be added to ZZ4lAnalysis.py
+
+* Triggers: at the moment the triggers are not used to filter events (variable APPLYTRIG=False). The result of the trigger conditions is anyhow saved in the trees. Note that in this way, events will be duplicated in different PDs since we rely on mutually exclusive trigger requirements to avoid duplications.<br>
+  New triggers will to be added to:
+  https://github.com/CJLST/ZZAnalysis/blob/miniAOD_80X/AnalysisStep/test/MasterPy/ZZ4lAnalysis.py#L288
+
+* JSON:
+cf https://hypernews.cern.ch/HyperNews/CMS/get/commissioning.html for news on JSON files. Currently: take the DCS-only JSON from /afs/cern.ch/cms/CAF/CMSCOMM/COMM_DQM/certification/Collisions17/13TeV/DCSOnly/json_DCSONLY.txt and select the "good physics" runs listed in:
+  https://indico.cern.ch/event/651440/contributions/2651026/attachments/1489063/2313823/17-07-06_PPD_News.pdf <br>
+  This is done at:<br>
+  https://github.com/CJLST/ZZAnalysis/blob/miniAOD_80X/AnalysisStep/test/prod/convertJSON.py#L18
+
+
 
 
 
