@@ -9,7 +9,7 @@ To be updated:
 * KaMuKa
 
 ## Processing
-* Skip corrections from processing: muon corrections, electron corrections, JEC, JER, MET corrections. This is set by these variables in the csv file:<br>
+* Skipping corrections from processing: muon corrections, electron corrections, JEC, JER, MET corrections. This is set by these variables in the csv file:<br>
   `ADDLOOSEELE=False;LEPTON_SETUP=2017;ELECORRTYPE=None;ELEREGRESSION=None;APPLYMUCORR=False;APPLYJER=False;APPLYJEC=False;RECORRECTMET=False;APPLYTRIG=False`<br>
   (before activating any of those, the corresponding configuration for LEPTON_SETUP=2017 must be added to ZZ4lAnalysis.py
 
@@ -22,6 +22,9 @@ cf https://hypernews.cern.ch/HyperNews/CMS/get/commissioning.html for news on JS
   https://indico.cern.ch/event/651440/contributions/2651026/attachments/1489063/2313823/17-07-06_PPD_News.pdf <br>
   This is done at:<br>
   https://github.com/CJLST/ZZAnalysis/blob/miniAOD_80X/AnalysisStep/test/prod/convertJSON.py#L18
+
+* Interactive tests: run <br>
+  `cmsRun analyzer_Sync90X.py`
 
 
 
