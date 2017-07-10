@@ -7,6 +7,7 @@ Removed from checkout_9X.csh :
 * MET recipe
 To be updated:
 * KaMuKa
+* PU reweighting, to be added for 2017 in https://github.com/CJLST/ZZAnalysis/blob/miniAOD_80X/AnalysisStep/src/PileUpWeight.cc#L19
 
 ## Processing
 * Skipping corrections from processing: muon corrections, electron corrections, JEC, JER, MET corrections. This is set by these variables in the csv file:<br>
