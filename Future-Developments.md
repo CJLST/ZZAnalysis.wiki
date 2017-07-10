@@ -18,6 +18,11 @@ To be updated:
   New triggers will to be added to:
   https://github.com/CJLST/ZZAnalysis/blob/miniAOD_80X/AnalysisStep/test/MasterPy/ZZ4lAnalysis.py#L288
 
+  Note: currently, there is an error for HLTHighLevel:hltFilterTriMu and HLTHighLevel:hltFilterTriEle:
+  "none of the requested paths and pattern match any HLT path - no events will be selected". They are set as:
+  cms.vstring('HLT_TripleMu_12_10_5_v*')
+  cms.vstring('HLT_Ele16_Ele12_Ele8_CaloIdL_TrackIdL_v*')
+
 * JSON:
 cf https://hypernews.cern.ch/HyperNews/CMS/get/commissioning.html for news on JSON files. Currently: take the DCS-only JSON from /afs/cern.ch/cms/CAF/CMSCOMM/COMM_DQM/certification/Collisions17/13TeV/DCSOnly/json_DCSONLY.txt and select the "good physics" runs listed in:
   https://indico.cern.ch/event/651440/contributions/2651026/attachments/1489063/2313823/17-07-06_PPD_News.pdf <br>
