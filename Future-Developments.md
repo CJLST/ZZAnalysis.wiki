@@ -15,8 +15,13 @@ To be updated:
   (before activating any of those, the corresponding configuration for LEPTON_SETUP=2017 must be added to ZZ4lAnalysis.py
 
 * Triggers: at the moment the triggers are not used to filter events (variable APPLYTRIG=False). The result of the trigger conditions is anyhow saved in the trees. Note that in this way, events will be duplicated in different PDs since we rely on mutually exclusive trigger requirements to avoid duplications.<br>
-  New triggers will to be added to:
+  New triggers added to:
   https://github.com/CJLST/ZZAnalysis/blob/miniAOD_80X/AnalysisStep/test/MasterPy/ZZ4lAnalysis.py#L288
+
+  * HLT_Ele35_WPTight_Gsf
+  * HLT_Ele38_WPTight_Gsf
+  * HLT_Ele40_WPTight_Gsf
+  * HLT_Ele23_Ele12_CaloIdL_TrackIdL_IsoVL
 
   Note: currently, there is an error for HLTHighLevel:hltFilterTriMu and HLTHighLevel:hltFilterTriEle:
   "none of the requested paths and pattern match any HLT path - no events will be selected". They are set as:
