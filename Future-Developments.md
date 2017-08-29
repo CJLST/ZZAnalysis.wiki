@@ -23,11 +23,6 @@ To be updated:
   * HLT_Ele40_WPTight_Gsf
   * HLT_Ele23_Ele12_CaloIdL_TrackIdL_IsoVL
 
-  Note: currently, there is an error for HLTHighLevel:hltFilterTriMu and HLTHighLevel:hltFilterTriEle:
-  "none of the requested paths and pattern match any HLT path - no events will be selected". They are set as:
-  cms.vstring('HLT_TripleMu_12_10_5_v*')
-  cms.vstring('HLT_Ele16_Ele12_Ele8_CaloIdL_TrackIdL_v*')
-
 * JSON:<br>
 cf https://hypernews.cern.ch/HyperNews/CMS/get/commissioning.html for news on JSON files. 
 
