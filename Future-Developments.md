@@ -3,14 +3,15 @@ Use CMSSW_9_2_3_patch2
 
 ## Code updates
 Removed from checkout_9X.csh :
-* electron scale and smearing corrections
+* electron scale and smearing corrections. Besides updated ScalesSmearings files, we need a version of the code working in 9X; this is not apparently available since we were merging branch rafaellopesdesa:EgammaAnalysis80_EGMSmearer_Moriond17_23Jan, notably for ele regression.
 * MET recipe
+
 To be updated:
-* KaMuKa
-* PU reweighting, to be added for 2017 in https://github.com/CJLST/ZZAnalysis/blob/miniAOD_80X/AnalysisStep/src/PileUpWeight.cc#L19
+* KaMuKa [but old version still runs]
+* PU reweighting - first version of 2016 MC to 2017 data in; must be updated regularly with new JSONS
 
 ## Processing
-* Skipping corrections from processing: muon corrections, electron corrections, JEC, JER, MET corrections. This is set by these variables in the csv file:<br>
+* Skipping corrections from processing: muon corrections (but technically can be run), electron corrections (no working version), JEC, JER, MET corrections. This is set by these variables in the csv file:<br>
   `ADDLOOSEELE=False;LEPTON_SETUP=2017;ELECORRTYPE=None;ELEREGRESSION=None;APPLYMUCORR=False;APPLYJER=False;APPLYJEC=False;RECORRECTMET=False;APPLYTRIG=False`<br>
   (before activating any of those, the corresponding configuration for LEPTON_SETUP=2017 must be added to ZZ4lAnalysis.py
 
