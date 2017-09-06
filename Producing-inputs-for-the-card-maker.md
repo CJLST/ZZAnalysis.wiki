@@ -57,13 +57,5 @@ Note: You have to run fitSignalShapeSimul.C before fitSignalContinuumShapeSimul.
 
 To reproduce data obs input files run the Data.C macro, which is located in test/CombInputs.
 
-        1.  root -l
-        2.  .x lib.C
-        3.  .L Data.C++
-        4.  all(2,x,y,1) 
-
-With:
-
-* x = 0,1,2 (Final State: 0 = 4mu, 1 = 4e, 2 = 2e2mu)
-* y = 0,1,2,3,4,5,6 (Category)
+`root -q -b lib.C Data.C++`
                                                                  
