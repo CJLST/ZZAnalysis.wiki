@@ -1,7 +1,9 @@
 #Installation and running
+
 Plotter_v2 is installed when you scram the ZZAnalysis code. It creates two executables "run_plotter" and "run_yields" which you need to run from Plotter_v2 folder. In order to produce all the plots you need to specify the path to all the trees that are going to be processed in run_plotter.cpp. Once you do this you need to recompile by running "scram b" from ZZAnalysis/ folder. It is highly recommended to download the files locally as the executables run even 10 times faster than when the files are on a remote location. Same procedure applies to run_yields executable.
 
 #Plotter
+
 This part produces all the plots used in HZZ4l group to present the results. The procedure is divided in two parts. First part produces all the histograms needed for plotting and stores them into a root file. You only need to do this procedure once, you should comment it out later as it is a very time consuming path. Do not forget to recompile once you comment something out. The second part of the tool produces plots from these histogram files. There are several options you can specify. You can edit the run_plotter file in any way to produce the plots that you like. Functions of object Plotter are:
 - Plotter( double lumi); constructor which takes the total luminosity as input
 - void MakeHistograms( TString input_file ); Function that will create all needed histograms for plotting for a given root file
@@ -26,6 +28,7 @@ Currently supports this variable names:
 
 
 #Yields
+
 Yields part produces all the plots used in HZZ4l group to parametrise the normalisation of yields. The procedure is divided in two parts. First part produces all the TGraphs and fits the to functions. It stores all of this into a root file. You only need to do this procedure once, you should comment it out later as it is a very time consuming path. Do not forget to recompile once you comment something out. The second part of the tool produces plots from these fits. There are several options you can specify. You can edit the run_yields file in any way to produce the plots, latex and yaml outputs. Functions of object Yields are:
 - Yields( double lumi); constructor which takes the total luminosity as input
 - void MakeHistograms( TString input_file ); Function that will create all needed histograms for fitting for a given root file
