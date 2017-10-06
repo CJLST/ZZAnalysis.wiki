@@ -15,16 +15,16 @@ This part produces all the plots used in HZZ4l group to present the results. The
 
 - void GetHistos( TString root_file); Gets all the histograms from root_file so you can plot them.
 - void plot_1D_single( TString blinding, TString variable_name, TString save_path, int final_state, int category); Plots a single 1D histogram of a given variable for a given blinding, final state and category. Saves it in save_path. 
-   void plot_1D_all_cat( TString blinding, TString variable_name, TString save_path); Plots all 1D histograms of a given variable per category for inclusive final state. Saves it in save_path.
-   void plot_1D_all_fs( TString blinding, TString variable_name, TString save_path); Plots all 1D histograms of a given variable per final state for inclusive category. Saves it in save_path.
-   void plot_2D_single( TString blinding, TString variable_name, TString save_path, int category); Plots a single 2D COLZ plot of a given variable for a given blinding and category. Saves it in save_path.
-   void plot_2D_error_single( TString blinding, TString variable_name, TString save_path, int category); Plots a single 2D plot with errors of a given variable for a given blinding and category. Saves it in save_path.
-   void plot_2D_error_all_cat( TString blinding, TString variable_name, TString save_path); Plots a all 2D plot with errors of a given variable for a given blinding. Saves it in save_path.
+- void plot_1D_all_cat( TString blinding, TString variable_name, TString save_path); Plots all 1D histograms of a given variable per category for inclusive final state. Saves it in save_path.
+- void plot_1D_all_fs( TString blinding, TString variable_name, TString save_path); Plots all 1D histograms of a given variable per final state for inclusive category. Saves it in save_path.
+- void plot_2D_single( TString blinding, TString variable_name, TString save_path, int category); Plots a single 2D COLZ plot of a given variable for a given blinding and category. Saves it in save_path.
+- void plot_2D_error_single( TString blinding, TString variable_name, TString save_path, int category); Plots a single 2D plot with errors of a given variable for a given blinding and category. Saves it in save_path.
+- void plot_2D_error_all_cat( TString blinding, TString variable_name, TString save_path); Plots a all 2D plot with errors of a given variable for a given blinding. Saves it in save_path.
 
 Currently supports this variable names: 
-1D: M4lMain, M4lMainZoomed, M4lMainHighMass, MZ1, MZ1_M4L118130, MZ2, MZ2_M4L118130, KD, KD_M4L118130, D1jet, D1jet_M4L118130, D2jet, D2jet_M4L118130, DWH, DWH_M4L118130, DZH, DZH_M4L118130, DVH, DVH_M4L118130         
-2D: MZ1vsMZ2, MZ1vsMZ2_M4L118130
-2D_error: KDvsM4l, KDvsM4lZoomed, KDvsM4lHighMass, D1jetvsM4lZoomed, D2jetvsM4lZoomed, DWHvsM4lZoomed, DZHvsM4lZoomed, DVHvsM4lZoomed
+- 1D: M4lMain, M4lMainZoomed, M4lMainHighMass, MZ1, MZ1_M4L118130, MZ2, MZ2_M4L118130, KD, KD_M4L118130, D1jet, D1jet_M4L118130, D2jet, D2jet_M4L118130, DWH, DWH_M4L118130, DZH, DZH_M4L118130, DVH, DVH_M4L118130         
+- 2D: MZ1vsMZ2, MZ1vsMZ2_M4L118130
+- 2D_error: KDvsM4l, KDvsM4lZoomed, KDvsM4lHighMass, D1jetvsM4lZoomed, D2jetvsM4lZoomed, DWHvsM4lZoomed, DZHvsM4lZoomed, DVHvsM4lZoomed
 
 
 # Yields
