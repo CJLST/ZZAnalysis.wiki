@@ -1,3 +1,13 @@
+# For 2018 data taking (under development)
+Use CMSSW_10_1_6
+todo:
+* update JET PU ID (jetFiller.cc)
+* KaMuKa [but old version still runs]
+* PU reweighting - first version of 2017 MC to 2018 data in; must be updated regularly with new JSONS (2018 MC not yet available)
+* fix Ele ID ...
+
+
+
 # For 2017 data taking (under development)
 Use CMSSW_9_2_3_patch2
 
