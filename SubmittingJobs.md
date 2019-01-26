@@ -1,11 +1,6 @@
 # Submitting jobs
 
-A list of samples to be processed is maintained in the files:
-* [AnalysisStep/test/prod/samples_2015.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2016.csv) (data)
-* [AnalysisStep/test/prod/samples_2016mc_miniaod_v2.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2016mc_miniaod_v2.csv) (MINIAOD v2) 
-* [AnalysisStep/test/prod/samples_2016mc_anomalous_miniaod_v2.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2016mc_anomalous_miniaod_v2.csv) (non-SM samples)
-
-For 2015 data and MC, all samples are in the file samples_2015.csv.
+A list of samples to be processed is maintained in the csv files.
 
 These files specify the name assigned to the sample, cross section, BR, dataset name, the number of files per job, and additional customization for each sample (JSONs, special parameters, etc); see below for more details.
 
@@ -13,42 +8,45 @@ One can comment lines to select which samples to run on.
 
 ### Steps for a full production:
 
-1. Create the job scripts (for example, the 2016 MCs):
+1. Setup your GRID credentials:
+   ```
+   voms-proxy-init -voms cms
+   ```
+2. Create the job scripts (for example, the 2018 Data):
     ```
-    batch.py samples_2016mc_miniaod_v2.csv 
+    batch_Condor.py samples_2018_Data.csv
     ```
-    The job scripts are creaded in a folder named PROD_\<name_of_csv_file\>, eg. PROD_samples_2016mc_miniaod_v2 in this case.
+    The job scripts are creaded in a folder named PROD_\<name_of_csv_file\>_\<CJLST_framework_commit_number\>, eg. PROD_samples_2018_Data_b738728 in this case.
 
-2. Submit the jobs (from lxplus; does not work from private machines):
+3. Submit the jobs (from lxplus; does not work from private machines):
     ```
-    cd PROD_samples_2016mc_miniaod_v2
-    voms-proxy-init --voms cms
-    resubmit.csh
-    ```
-    (the voms-proxy-init command is used to get a grid proxy, which is necessary to access samples which do not reside at CERN. It is not necessary for samples that are available on EOS at CERN.)
-
-3. Check how many jobs are still running or pending:
-    ```
-    bjobs | grep -c RUN
-    bjobs | grep -c PEND
+    cd PROD_samples_2018_Data_b738728
+    resubmit_Condor.csh
     ```
 
-4. Once the jobs are done, from the same folder:
+4. Check how many jobs are still running or pending  on Condor:
+    ```
+    condor_q
+    ```
+
+5. Once the jobs are done, from the same folder:
     ```
     checkProd.csh
     ```
     This checks all jobs and moves all those which finished correctly to a subfolder named AAAOK.
+
+    It **can be safely run even while jobs are still running**; jobs folders are moved only when they are fully completed.
     
-    A failure rate of ~2% is normal due to transient problem with working nodes. To resubmit failed jobs (repeat until all     jobs succeed for data; a small fraction of failures is acceptable for MC):
+    A failure rate of ~2% is normal due to a transient problem with working nodes. To resubmit failed jobs (repeat until all jobs succeed for data; a small fraction of failures is acceptable for MC):
     
     ```
     cleanup.csh
-    resubmit.csh
+    resubmit_Condor.csh.csh
     # wait all jobs to finish
     checkProd.csh
     ```
 
-4. Once all jobs are finished, the trees for the different jobs need to be hadded. This can be either done locally (for private tests and production) or into a standard storage for a central production
+6. Once all jobs are finished, the trees for the different jobs need to be hadded. This can be either done locally (for private tests and production) or into standard storage for a central production
 
     * for local adding, run in the same directory:
         
@@ -96,4 +94,3 @@ Some additional notes:
 *   Sometimes failures are permanent (job keeps failing), in this case it must be investigated looking at the log.txt.gz file. In rare cases, this happens to be due to an EOS failure. If a file is reported as unaccessible: 
     *     try opening it in plain root with xrootd; that should give a reproducible error message 
     *     check =eos fileinfo <file>= : a possible problem is that both servers holding file replicas are down, or that one of the two replicas is reported with incorrect information. Open an EOS ticket with a clear pointer to the file and to the eos fileinfo message; it is normally addressed within few hours.
-
