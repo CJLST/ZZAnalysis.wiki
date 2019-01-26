@@ -42,8 +42,8 @@ One can comment lines to select which samples to run on.
     ```
     cleanup.csh
     resubmit_Condor.csh.csh
-    # wait all jobs to finish
     checkProd.csh
+    # wait all jobs to finish
     ```
 
 6. Once all jobs are finished, the trees for the different jobs need to be hadded. This can be either done locally (for private tests and production) or into standard storage for a central production
