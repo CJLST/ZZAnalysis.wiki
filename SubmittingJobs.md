@@ -53,7 +53,7 @@ One can comment lines to select which samples to run on.
         ```
         haddChunks.py AAAOK
         ```
-    * For a central production: choose/make a subdirectory in your cernBox directory /eos/user/<initial>/<username>, copy h-added trees there. From cernBox website, share this directory with the e-group "CJLST-hzz4l@cern.ch" and let production coordinator know the location of the trees.
+    * NEW: For a central production: choose/make a subdirectory in your cernBox directory /eos/user/\<initial\>/\<username\>, copy h-added trees there. From cernBox website, share this directory with the e-group "CJLST-hzz4l@cern.ch" and let production coordinator know the location of the trees.
    
     * OBSOLETE: For a central production: log in to lxcms03, and run the following script (from the submission folder) to move the trees to the standard path and add all chunks:
         
