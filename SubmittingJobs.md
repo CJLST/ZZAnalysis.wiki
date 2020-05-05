@@ -41,7 +41,7 @@ One can comment lines to select which samples to run on.
     
     ```
     cleanup.csh
-    resubmit_Condor.csh.csh
+    resubmit_Condor.csh
     checkProd.csh
     # wait all jobs to finish
     ```
