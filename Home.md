@@ -7,12 +7,21 @@ Steering of the canidate building code is controlled by a single .py file, [Anal
 Information from this collection can be collected with standard CMSSW analysis modules, either to fill histograms directly or to fill trees with more compact information. A simple tree builder is implemented in [AnalysisStep/test/Ntuplizers/HZZ4lNtupleMaker.cc](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/Ntuplizers/HZZ4lNtupleMaker.cc). 
 The standard configuration of the tree builder is given in [AnalysisStep/test/analyzer.py](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/anayzer.py).
 
+# Branches
+Currently active branches/tags:
+* [Run2_CutBased_BTag16](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_BTag16/) (current default branch): HIG-19-001
+* [Run2_CutBased_UL](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_UL/): Run II differential analysis
+* [Run2UL](https://github.com/CJLST/ZZAnalysis/tree/Run2UL/): development for upcoming UL analyses (high-mass, off-shell)
+
+Branches used for past results:
+* [list to be filled]
+
 # Synchronization
 In order to run synchronization as described in [the sync wiki page](https://twiki.cern.ch/twiki/bin/viewauth/CMS/HiggsZZ4l2015Sync), the file [AnalysisStep/test/analyzer_7XSync.py](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/analyzer_7XSync.py) can be run interactively. This produces one tree (ZZ4lAnalysis.root). The script AnalysisStep/test/synchronizer.py runs on the tree and produces the synchronization file. A second script `synchronizerCR.py` produces sync files for CRs (DY sync samples should be selected, and filling of CRs must be activated in analyzer_7XSync.py for this purpose).
 
 Note that categorization is computed by the script based on the information stored in the tree. This is based on the code in [AnalysisStep/interface/Category.h](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/interface/Category.h). Please check `synchronizerCR.py` to see how it is called.
 
 # Processing samples
-A list of samples to be processed is maintained in the file [AnalysisStep/test/prod/samples_2015.csv](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/samples_2015.csv).
+A list of samples to be processed is maintained in the files AnalysisStep/test/prod/samples_*.csv [here](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/).
 
 Starting from this list, some scripts are available to process all samples on the CERN batch system. For details see the [Submitting Jobs page](SubmittingJobs).
