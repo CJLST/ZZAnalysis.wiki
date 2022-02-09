@@ -8,10 +8,10 @@ Information from this collection can be collected with standard CMSSW analysis m
 The standard configuration of the tree builder is given in [AnalysisStep/test/analyzer.py](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/anayzer.py).
 
 # Branches
-Currently active branches/tags:
-* [Run2_CutBased_BTag16](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_BTag16/) (current default branch): HIG-19-001
-* [Run2_CutBased_UL](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_UL/): Run II differential analysis
-* [Run2UL](https://github.com/CJLST/ZZAnalysis/tree/Run2UL/): development for upcoming UL analyses (high-mass, off-shell)
+Currently active branches/tags (sample folders in the group's EOS folder)
+* [Run2_CutBased_BTag16](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_BTag16/) (current default branch): HIG-19-001; samples: `RunIILegacy/200205_CutBased/` (MC); `RunIILegacy/200430_LegacyRun2`/ (data)
+* [Run2_CutBased_UL](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_UL/): Run II differential analysis. Samples: `RunIIUL/`
+* [Run2_UL22](https://github.com/CJLST/ZZAnalysis/tree/Run2_UL22/): development for upcoming UL analyses (high-mass, off-shell)
 
 Branches used for past results:
 * [list to be filled]
