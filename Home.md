@@ -7,10 +7,10 @@ Steering of the canidate building code is controlled by a single .py file, [Anal
 Information from this collection can be collected with standard CMSSW analysis modules, either to fill histograms directly or to fill trees with more compact information. A simple tree builder is implemented in [AnalysisStep/test/Ntuplizers/HZZ4lNtupleMaker.cc](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/Ntuplizers/HZZ4lNtupleMaker.cc). 
 The standard configuration of the tree builder is given in [AnalysisStep/test/analyzer.py](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/anayzer.py).
 
-# Branches
+# Branches/tags
 Currently active branches/tags (sample folders in the group's EOS folder)
 * [Run2_CutBased_BTag16](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_BTag16/) (current default branch): HIG-19-001; samples: `RunIILegacy/200205_CutBased/` (MC); `RunIILegacy/200430_LegacyRun2`/ (data)
-* [Run2_CutBased_UL](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_UL/): Run II differential analysis. Samples: `RunIIUL/`
+* [Run2_CutBased_UL](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_UL/): Run II differential analysis. Samples: `RunIIUL/` (tag: [UL-DifferentialProd](https://github.com/CJLST/ZZAnalysis/tree/UL-DifferentialProd))
 * [Run2_UL22](https://github.com/CJLST/ZZAnalysis/tree/Run2_UL22/): development for upcoming UL analyses (high-mass, off-shell)
 
 Branches used for past results:
