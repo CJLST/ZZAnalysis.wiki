@@ -12,6 +12,9 @@ Currently active branches/tags (sample folders in the group's EOS folder)
 * [Run2_CutBased_BTag16](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_BTag16/) (current default branch): HIG-19-001; samples: `RunIILegacy/200205_CutBased/` (MC); `RunIILegacy/200430_LegacyRun2`/ (data)
 * [Run2_CutBased_UL](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_UL/): Run II differential analysis. Samples: `RunIIUL/` (tag: [UL-DifferentialProd](https://github.com/CJLST/ZZAnalysis/tree/UL-DifferentialProd))
 * [Run2_UL22](https://github.com/CJLST/ZZAnalysis/tree/Run2_UL22/): development for upcoming UL analyses (high-mass, off-shell)
+* [Run2_UL22_nano](https://github.com/CJLST/ZZAnalysis/tree/Run2_UL22_nano/): based and synchronized to Run2_UL22; development of a simple nanoAOD-based framework
+* [Run3_22](https://github.com/CJLST/ZZAnalysis/tree/Run3_22/): based on Run2_UL22_nano; port to CMSSW 12 and initial updates for Run 3 analysis
+
 
 Branches used for past results:
 * [list to be filled]
@@ -25,3 +28,6 @@ Note that categorization is computed by the script based on the information stor
 A list of samples to be processed is maintained in the files AnalysisStep/test/prod/samples_*.csv [here](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/prod/).
 
 Starting from this list, some scripts are available to process all samples on the CERN batch system. For details see the [Submitting Jobs page](SubmittingJobs).
+
+# NanoAOD framework
+A simple nanoAOD framework based on nanoAODTools is under development in branch [Run2_UL22_nano](https://github.com/CJLST/ZZAnalysis/tree/Run2_UL22_nano/). See [this page](https://github.com/CJLST/ZZAnalysis/wiki/nanoAOD-analysis-framework) for details.
