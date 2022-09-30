@@ -30,4 +30,4 @@ A list of samples to be processed is maintained in the files AnalysisStep/test/p
 Starting from this list, some scripts are available to process all samples on the CERN batch system. For details see the [Submitting Jobs page](SubmittingJobs).
 
 # NanoAOD framework
-A simple nanoAOD framework based on nanoAODTools is under development in branch [Run2_UL22_nano](https://github.com/CJLST/ZZAnalysis/tree/Run2_UL22_nano/). See [this page](https://github.com/CJLST/ZZAnalysis/wiki/nanoAOD-analysis-framework) for details.
+A simple nanoAOD framework based on nanoAODTools is under development in branch [Run2_UL22_nano](https://github.com/CJLST/ZZAnalysis/tree/Run2UL_22_nano). See [this page](https://github.com/CJLST/ZZAnalysis/wiki/nanoAOD-analysis-framework) for details.
