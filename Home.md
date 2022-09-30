@@ -9,8 +9,8 @@ The standard configuration of the tree builder is given in [AnalysisStep/test/an
 
 # Branches/tags
 Currently active branches/tags (sample folders in the group's EOS folder)
-* [Run2_CutBased_BTag16](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_BTag16/) (current default branch): HIG-19-001; samples: `RunIILegacy/200205_CutBased/` (MC); `RunIILegacy/200430_LegacyRun2`/ (data)
-* [Run2_CutBased_UL](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_UL/): Run II differential analysis. Samples: `RunIIUL/` (tag: [UL-DifferentialProd](https://github.com/CJLST/ZZAnalysis/tree/UL-DifferentialProd))
+* [Run2_CutBased_BTag16](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_BTag16/): HIG-19-001; samples: `RunIILegacy/200205_CutBased/` (MC); `RunIILegacy/200430_LegacyRun2`/ (data). Frozen.
+* [Run2_CutBased_UL](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_UL/):  (current default branch): Run II differential analysis. Samples: `RunIIUL/` (tag: [UL-DifferentialProd](https://github.com/CJLST/ZZAnalysis/tree/UL-DifferentialProd))
 * [Run2UL_22](https://github.com/CJLST/ZZAnalysis/tree/Run2UL_22/): development for upcoming UL analyses (high-mass, off-shell)
 * [Run2UL_22_nano](https://github.com/CJLST/ZZAnalysis/tree/Run2UL_22_nano/): based and synchronized to Run2_UL22; development of a simple nanoAOD-based framework
 * [Run3_22](https://github.com/CJLST/ZZAnalysis/tree/Run3_22/): based on Run2_UL22_nano; port to CMSSW 12 and initial updates for Run 3 analysis
