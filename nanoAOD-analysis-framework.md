@@ -6,15 +6,32 @@ Quick pointers:
 * For full production using condor batches, csv files are located in [ZZAnalysis/NanoAnalysis/test/prod](ZZAnalysis/NanoAnalysis/test/prod). Submission works in the same way as for the miniAOD framework (see [documentation](https://github.com/CJLST/ZZAnalysis/wiki/SubmittingJobs)). 
 
 Output files are nanoAOD with additional variables for leptons, FSR, ZZ candidates, Z candidates, ZLL control regions:
-* [Muon|Electron]_ZZFullSel : lepton passes the full selection criteria (including isolation)
-* [Muon|Electron]_ZZFullID : lepton passes all ID criteria (excluding isolation)
-* [Muon|Electron]_ZZRelaxedId : lepton passes the relaxed ID criteria for extra leptons in CRs
-* [Muon|Electron]_ZZRelaxedIdNoSIP : same as above but, with no SIP cut (for the SIP method CR)
-* [Muon|Electron]_passIso : lepton passes isolation. This is currently always true for electrons (isolation is in the BDT)
-* [Muon|Electron]_pfRelIso03FsrCorr : isolation value
-* [Muon|Electron]_fsrPhotonIdx: index of associated photon in the FSR collection (override the original association in nanoAODs)
-* ZZ_* : collection of 4l candidates.
-
+* Lepton variables, added in [lepFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run2UL_22_nano/NanoAnalysis/python/lepFiller.py)
+  * `[Muon|Electron]_ZZFullSel`: lepton passes the full selection criteria (including isolation)
+  * `[Muon|Electron]_ZZFullID`: lepton passes all ID criteria (excluding isolation)
+  * `[Muon|Electron]_ZZRelaxedId`: lepton passes the relaxed ID criteria for extra leptons in CRs
+  * `[Muon|Electron]_ZZRelaxedIdNoSIP`: same as above but, with no SIP cut (for the SIP method CR)
+  * `[Muon|Electron]_passIso`: lepton passes isolation. This is currently always true for electrons since isolation is included in the electron BDT)
+  * `[Muon|Electron]_pfRelIso03FsrCorr`: isolation value
+  * `[Muon|Electron]_fsrPhotonIdx`: index of associated photon in the FSR collection (overridin the original association in input nanoAODs)
+* Collections of Z, ZZ, ZLL candidates, created in (ZZFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run2UL_22_nano/NanoAnalysis/python/ZZFiller.py)
+  * `ZZCand_*`: Signal region candidates. The "best candidate" in the event is the one with index `bestCandIdx`
+  * `ZCand_*`: Z candidates passing the full selection. The "best Z" in the event (defined as the one with mass closest to m_Z) is the one with index `bestZIdx`. This collection is used to tag events with extra Zs in categorization.
+  * `ZZLLCand_*`: Control region candidates. The indices of selected CR candidates are:
+    * `ZLLbestSSIdx` : SS CR
+    * `ZLLbest2P2FIdx`: 2P2F CR
+    * `ZLLbest3P1FIdx`: 3P1F CR
+    * `ZLLbestSIPCRIdx`: SIP method
+* Extra information for selected candidates, to be used for categorization, added in (ZZFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run2UL_22_nano/NanoAnalysis/python/ZZExtraFiller.py)
+  * `ZZCand_nExtraLep`: number of extra leptons
+  * `ZZCand_nExtraLep`: number of extra Zs
+  * (more to be added; eg jets etc)
+* Trigger information
+  * ...
+* MC truth information
+  * ...
+* MC event weights
+  * ...
 
 
 
