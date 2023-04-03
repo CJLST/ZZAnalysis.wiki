@@ -3,7 +3,9 @@ A simple H4l analysis framework based on nanoAODs is being developed in branch [
 Quick pointers:
 * The steering file is [NanoAnalysis/python/nanoZZ4lAnalysis.py](https://github.com/CJLST/ZZAnalysis/blob/Run2UL_22_nano/NanoAnalysis/python/nanoZZ4lAnalysis.py). This specifies which modules are runs, cuts, etc.
 * To run local tests, sync etc, an example is provided in [ZZAnalysis/NanoAnalysis/test/runLocal.py](https://github.com/CJLST/ZZAnalysis/blob/Run2UL_22_nano/NanoAnalysis/test/runLocal.py). (run with `python runLocal.py`)
-* For full production using condor batches, csv files are located in [ZZAnalysis/NanoAnalysis/test/prod](ZZAnalysis/NanoAnalysis/test/prod). Submission works in the same way as for the miniAOD framework (see [documentation](https://github.com/CJLST/ZZAnalysis/wiki/SubmittingJobs)). 
+* For full production using condor batches, csv files are located in [ZZAnalysis/NanoAnalysis/test/prod](ZZAnalysis/NanoAnalysis/test/prod). Submission works in the same way as for the miniAOD framework (see [documentation](https://github.com/CJLST/ZZAnalysis/wiki/SubmittingJobs)).
+**IMPORTANT**: contrary to what happens with the miniAOD tree maker, they python executable in the batch scripts depends directly on the .py code 
+in the working area. The py code should therefore not be modified while production is being run.
 
 Output files are nanoAOD with additional variables for leptons, FSR, ZZ candidates, Z candidates, ZLL control regions:
 * Lepton variables, added in [lepFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run2UL_22_nano/NanoAnalysis/python/lepFiller.py)
