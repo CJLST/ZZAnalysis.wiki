@@ -54,14 +54,6 @@ One can comment lines to select which samples to run on.
         haddChunks.py AAAOK
         ```
     * NEW: For a central production: choose/make a subdirectory in your CERNBox directory /eos/user/\<initial\>/\<username\> and copy h-added trees there from step above. From CERNBox website (http://cernbox.cern.ch), find this subdirectory and share with the e-group "CJLST-hzz4l@cern.ch", then let production coordinator know the location of the trees.
-   
-    * OBSOLETE: For a central production: log in to lxcms03, and run the following script (from the submission folder) to move the trees to the standard path and add all chunks:
-        
-        ```
-        moveTrees.csh <YYMMDD>
-        ```
-        (This takes a while.)
-        After this operation, all the hadd’ed trees are located in /data3/Higgs/\<YYMMDD\> and accessible via xrootd at root://lxcms03//data/Higgs/\<YYMMDD\> .
 
 
 # Notes for advanced usage
