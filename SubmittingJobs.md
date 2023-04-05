@@ -17,6 +17,15 @@ One can comment lines to select which samples to run on.
     batch_Condor.py samples_2018_Data.csv
     ```
     The job scripts are creaded in a folder named PROD_\<name_of_csv_file\>_\<CJLST_framework_commit_number\>, eg. PROD_samples_2018_Data_b738728 in this case.
+    Note that **enough quota should be available** in the submit area to hold all output. This is typlically not the case in AFS home areas. Since as of today (3/2023) submission from /eos/ areas are not permitted, it is possible to specify a destination folder in /eos/home where jobs will transfer their output, eg:
+    ```
+    batch_Condor.py samples_2018_Data.csv -t /eos/user/j/john/PROD
+    ```
+    In using this option, please note that:
+    * The destination folder must be under /eos/user/ and be writable
+    * Subfolders are created matching the submission folders (Chunks)
+    * Only the .root file and job output are transferred; the CONDOR logs are still created in the submission folder.
+
 
 3. Submit the jobs (from lxplus; does not work from private machines):
     ```
@@ -70,8 +79,8 @@ One can comment lines to select which samples to run on.
 **comment**: A text comment
 
 ### resubmit.csh and grid certificates.
-The scripts submits all jobs through bsub. In addition:
-* it logs the job number in the file "jobid" (useful in case the status a specific jobs need to be checked or killed)
+The scripts submits all jobs through CONDOR. In addition:
+* it logs the job number in the log files under log/ (useful in case the status a specific jobs need to be checked or killed)
 * it checks if a valid grid proxy is available, and in that case it makes it available to the working node. This is needed to run on samples that are not available on eos. See [here](https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookXrootdService#OpenwithRoot) for details on how to get a grid proxy.
 
 ### checkProd.csh and handling of failures 
@@ -84,7 +93,8 @@ In addition, if "mf" is specified as argument, the scripts move jobs that failed
 Note that checkProd.csh does not catch all possible failures, as some job fail without reporting an exit status !=0.
 
 Some additional notes:
-*   Sometimes jobs get stuck in the processing nodes. This can be checked with bjobs -l <jobid> - if job is running since a lot of time but appears to be idle (check e.g. IDLE_FACTOR), it's probably best to kill it; wait that bjobs reports it as finished (can take a while), and resubmit it. 
 *   Sometimes failures are permanent (job keeps failing), in this case it must be investigated looking at the log.txt.gz file. In rare cases, this happens to be due to an EOS failure. If a file is reported as unaccessible: 
     *     try opening it in plain root with xrootd; that should give a reproducible error message 
     *     check =eos fileinfo <file>= : a possible problem is that both servers holding file replicas are down, or that one of the two replicas is reported with incorrect information. Open an EOS ticket with a clear pointer to the file and to the eos fileinfo message; it is normally addressed within few hours.
+
+
