@@ -24,14 +24,18 @@ Output files are nanoAOD with additional variables for leptons, FSR, ZZ candidat
     * `ZLLbest2P2FIdx`: 2P2F CR
     * `ZLLbest3P1FIdx`: 3P1F CR
     * `ZLLbestSIPCRIdx`: SIP method
-* Extra information for selected candidates, to be used for categorization, added in (ZZFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run2UL_22_nano/NanoAnalysis/python/ZZExtraFiller.py)
+* Extra information for selected candidates, to be used for categorization, added in [ZZFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run2UL_22_nano/NanoAnalysis/python/ZZExtraFiller.py)
   * `ZZCand_nExtraLep`: number of extra leptons
   * `ZZCand_nExtraLep`: number of extra Zs
   * (more to be added; eg jets etc)
-* Trigger information
-  * ...
-* MC truth information
-  * ...
+* Trigger selection: [triggerAndSkim.py](https://github.com/CJLST/ZZAnalysis/blob/Run2UL_22_nano/NanoAnalysis/python/triggerAndSkim.py)
+  * stores information on passed paths, handles precedence rules for data PDs based on triggers
+* MC truth information: [mcTruthAnalyzer.py](https://github.com/CJLST/ZZAnalysis/blob/Run2UL_22_nano/NanoAnalysis/python/mcTruthAnalyzer.py)
+  * `GenZZ_FinalState` = product of pdgId's of the four leptons from ZZ
+  * `GenZZ_mass` = mass of the 4l system (pre-FSR)
+  * `GenZZ_Z1l1Idx` etc. = index of the 4 gen leptons in the GenPart collection (pre-FSR)
+  * `FsrPhoton_genFsrIdx`: index of GenPart matched to photons in the FsrPhoton collection (closest gen FSR from Z->l)
+  * *to be added: associated leptons, bosons...*
 * MC event weights
   * ...
 
