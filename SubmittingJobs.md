@@ -17,14 +17,15 @@ One can comment lines to select which samples to run on.
     batch_Condor.py samples_2018_Data.csv
     ```
     The job scripts are creaded in a folder named PROD_\<name_of_csv_file\>_\<CJLST_framework_commit_number\>, eg. PROD_samples_2018_Data_b738728 in this case.
-    Note that **enough quota should be available** in the submit area to hold all output. This is typlically not the case in AFS home areas. Since as of today (3/2023) submission from /eos/ areas are not permitted, it is possible to specify a destination folder in /eos/home where jobs will transfer their output, eg:
+    Note that **enough quota should be available** in the submit area to hold all output. This is typlically not the case in AFS home areas. Since as of today (3/2023) submission from /eos/ areas are not permitted, it is possible to specify a destination folder in /eos/home/ where jobs will transfer their output. With this option, the output is directly transferred to /eos at the end of job, which also avoids ecxcessive load to AFS. Example:
     ```
-    batch_Condor.py samples_2018_Data.csv -t /eos/user/j/john/PROD
+    batch_Condor.py samples_2018_Data.csv -t /eos/user/j/john/230426
     ```
     In using this option, please note that:
-    * The destination folder must be under /eos/user/ and be writable
-    * Subfolders are created matching the submission folders (Chunks)
-    * Only the .root file and job output are transferred; the CONDOR logs are still created in the submission folder.
+    * The destination folder must be under /eos/user/. Writing to eos
+    * Subfolders are created in the destination folder, matching the production directory tree (PROD_samples[...]/Chunks)
+    * Only the .root file and job output log are transferred. the CONDOR logs are still created in the submission folder.
+    * a link to the transfer area is created in the production folder.
 
 
 3. Submit the jobs (from lxplus; does not work from private machines):
@@ -38,7 +39,7 @@ One can comment lines to select which samples to run on.
     condor_q
     ```
 
-5. Once the jobs are done, from the same folder:
+5. Once the jobs are done, from the same folder (_regardless_ of whether the option -t mentioned above is used or not)
     ```
     checkProd.csh
     ```
@@ -57,13 +58,17 @@ One can comment lines to select which samples to run on.
 
 6. Once all jobs are finished, the trees for the different jobs need to be hadded. This can be either done locally (for private tests and production) or into standard storage for a central production
 
-    * for local adding, run in the same directory:
-        
+    * for local adding (no -t option specified) run in the submission directory:        
         ```
         haddChunks.py AAAOK
         ```
-    * NEW: For a central production: choose/make a subdirectory in your CERNBox directory /eos/user/\<initial\>/\<username\> and copy h-added trees there from step above. From CERNBox website (http://cernbox.cern.ch), find this subdirectory and share with the e-group "CJLST-hzz4l@cern.ch", then let production coordinator know the location of the trees.
+    * If the option -t has been used to transfer the output directly to EOS, the command should be run from the eos folder.
+        ```
+        haddChunks.py PROD_samples<XXX>
+        ```
+    * For a central production: either use -t or copy the hadded trees to a subdirectory in your CERNBox directory /eos/user/\<initial\>/\<username\>. From the CERNBox website (http://cernbox.cern.ch), find this subdirectory and share with the e-group "CJLST-hzz4l@cern.ch", then let the production coordinator know the location of the trees.
 
+7. For data, `haddData.py` can be used to merge the different PDs.
 
 # Notes for advanced usage
 ### CSV file field specification
