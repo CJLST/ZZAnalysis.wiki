@@ -10,9 +10,10 @@ in the working area. The py code should therefore not be modified while producti
 Output files are nanoAOD with additional variables for leptons, FSR, ZZ candidates, Z candidates, ZLL control regions:
 * Lepton variables, added in [lepFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run2UL_22_nano/NanoAnalysis/python/lepFiller.py)
   * `[Muon|Electron]_ZZFullSel`: lepton passes the full selection criteria (including isolation)
+  * `[Muon|Electron]_ZZFullSelNoSIP`: lepton passes the full selection criteria (including isolation), except for SIP; to be used for the SIP CR
   * `[Muon|Electron]_ZZFullID`: lepton passes all ID criteria (excluding isolation)
-  * `[Muon|Electron]_ZZRelaxedId`: lepton passes the relaxed ID criteria for extra leptons in CRs
-  * `[Muon|Electron]_ZZRelaxedIdNoSIP`: same as above but, with no SIP cut (for the SIP method CR)
+  * `[Muon|Electron]_ZZRelaxedId`: lepton passes the relaxed ID criteria; to be used for 3P1F, 2P2F and SS CRs
+  * `[Muon|Electron]_ZZRelaxedIdNoSIP`: same as above but, with no SIP cut. This is the minimum subset of requirements for all CRs.
   * `[Muon|Electron]_passIso`: lepton passes isolation. This is currently always true for electrons since isolation is included in the electron BDT)
   * `[Muon|Electron]_pfRelIso03FsrCorr`: isolation value
   * `[Muon|Electron]_fsrPhotonIdx`: index of associated photon in the FSR collection (overridin the original association in input nanoAODs)
