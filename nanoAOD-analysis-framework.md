@@ -29,8 +29,9 @@ Output files are nanoAOD with additional variables for leptons, FSR, ZZ candidat
   * `ZZCand_nExtraLep`: number of extra leptons
   * `ZZCand_nExtraLep`: number of extra Zs
   * (more to be added; eg jets etc)
-* Trigger selection: [triggerAndSkim.py](https://github.com/CJLST/ZZAnalysis/blob/Run2UL_22_nano/NanoAnalysis/python/triggerAndSkim.py)
-  * stores information on passed paths, handles precedence rules for data PDs based on triggers
+* Trigger selection: [triggerAndSkim.py](https://github.com/CJLST/ZZAnalysis/blob/Run2UL_22_nano/NanoAnalysis/python/triggerAndSkim.py): stores information on passed paths, handles precedence rules for data PDs based on triggers
+  * `HLT_passZZ4l`: the event passes the trigger the PD precedence vetoes
+  * `HLT_passZZ4lEle`, `HLT_passZZ4lMu`, `HLT_passZZ4lMuEle`: the event passes the ele, mu, or MuEle triggers
 * MC truth information: [mcTruthAnalyzer.py](https://github.com/CJLST/ZZAnalysis/blob/Run2UL_22_nano/NanoAnalysis/python/mcTruthAnalyzer.py)
   * `GenZZ_FinalState` = product of pdgId's of the four leptons from ZZ
   * `GenZZ_mass` = mass of the 4l system (pre-FSR)
