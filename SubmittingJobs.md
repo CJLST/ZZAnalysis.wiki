@@ -10,7 +10,7 @@ One can comment lines to select which samples to run on.
 
 1. Setup your GRID credentials:
    ```
-   voms-proxy-init -voms cms
+   voms-proxy-init --voms cms
    ```
 2. Create the job scripts (for example, the 2018 Data):
     ```
