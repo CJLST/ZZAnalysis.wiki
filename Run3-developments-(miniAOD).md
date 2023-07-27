@@ -1,6 +1,7 @@
 # Status/missing items/todo for Run3 miniAOD branch
+The [Run3](https://github.com/CJLST/ZZAnalysis/tree/Run3/) branch includes development to run on Run III data with the miniAOD framework (as well as the nanoAOD framework, see [this page](https://github.com/CJLST/ZZAnalysis/wiki/nanoAOD-analysis-framework) for details).
 
-All temporary hacks, missing pieces etc. are marked with `FIXME2022` comments in the code.
+Several updates are needed for a complete implementation; and not all ingredients are ready yet. Temporary hacks, missing pieces etc. are marked with `FIXME2022` comments in the code. Here is a quick list of missing bits:
 
 In ZZ4lAnalysis.py:
 * Update GT 
