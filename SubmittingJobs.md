@@ -97,9 +97,35 @@ In addition, if "mf" is specified as argument, the scripts move jobs that failed
 
 Note that checkProd.csh does not catch all possible failures, as some job fail without reporting an exit status !=0.
 
-Some additional notes:
-*   Sometimes failures are permanent (job keeps failing), in this case it must be investigated looking at the log.txt.gz file. In rare cases, this happens to be due to an EOS failure. If a file is reported as unaccessible: 
-    *     try opening it in plain root with xrootd; that should give a reproducible error message 
-    *     check =eos fileinfo <file>= : a possible problem is that both servers holding file replicas are down, or that one of the two replicas is reported with incorrect information. Open an EOS ticket with a clear pointer to the file and to the eos fileinfo message; it is normally addressed within few hours.
+### Debugging failures
+If a large fraction of chunk fail, please inspect the log files to determine the cause of the failures. Failures fall broadly into a few categories:
+  * Files that are not accessible: an error appears right after attempting to open the file, possibly after several retries and/or after the open is attempted at different sites. Specifying the global redirector may help in this case (see below) as it may pick a replica in a different site.
+  * Corrupted files: the file is opened, and some events are processed, but some read error happens in the middle. These can be due to corrupted replicas in some of the sites, or communication issues with the remote sites. Also in this case, Specifying the global redirector may help
+  * CONDOR kills the job because it exceeeds resource usage; this is generally apparent from the files in the log/ folder
+  * Genuine job crashes due to configuration or issues in the code; these needs to be debugged by experts.
+* In order to determine the source of the problem, start inspecting the log.txt.gz file for each failing chunk:
+  * Start from the end of the file and go back to find the actual error. Note that the last error message is not necessarily the cause; for example, corrupted files will generally result in a file read error followed by a crash, that is the effect, not the cause of the problem.
+  * If the log output stops with no error message, the problem may be due to a CONDOR problem, timeout, etc. Check the files in the log/ folder, which should report what happened on the CONDOR side.
+  * In some cases, in particular when running with the EOS transfer (-t) option, the log.txt.gz file may be missing. In this case, try one of the following:
+    * check the files in the log/ folder for any hint;
+    * run the job interactively, redirecting the output (`cmsRun run_cfg.py |& tee log.txt`);
+    * resubmit the job; 
+    * if the output is still missing try remaking the chunks in a different folder without the -t option and resubmit the failing one alone, 
+
+If the failure is due to a file access error, do the following:
+* **Specify a redirector explicitly**, and resubmit the job. _This is the first thing to be tried in general_.<br/>
+  A script to patch chunks is available [here](https://github.com/CJLST/ZZAnalysis/blob/Run2UL_22/AnalysisStep/scripts/forceRedirector.csh). 
+* If you suspect the file is not accessible or corrupted try copying the file locally: <br/>
+  `xrdcp -d 1 -f root://cms-xrd-global.cern.ch//store/[...] $TMP` 
+  * If the transfer fails, report it to JIRA (see below).
+  * Even if the transfer succeeds, the file may still be corrupted; this is likely the case if in the log.txt.gz the file is opened succesfully and an error appears after a number of events have been read. To verify this, obtain the checksum of the transferred file with <br/>  
+   `xrdadler32 $TMP/[file]`<br/>
+    and compare it with the value reported by [das](https://cmsweb.cern.ch/das/) (search for the file path, click on "show" and search for the "adler32" value)
+* Please note that opening the file from root via xrootd may fail for no good reason if the file is specified as command line argument; in case you want to try this please use `TFile::Open("root://cms-xrd-global.cern.ch//store/[...]")`. Even in this case, the fact that the file is opened correctly does not exclude it is bad (e.g. truncated) on the remote server.
+* Note that a file may have different replicas in different sites, so running at different times may lead to different outcome because xrootd picks a different replica. Some details on accessing a specific replica with rucio can be found in [this thread](https://cms-talk.web.cern.ch/t/unaccessible-2016ul-data-files/28607/6?u=amapane).
+
+### Reporting bad or unaccessible files
+Please open a ticket for files you have verified to be unaccessible or corrupted (bad checksum) on [JIRA](https://its.cern.ch/jira/projects/CMSTRANSF).
+An example of such a report can be found [here](https://its.cern.ch/jira/browse/CMSTRANSF-694).
 
 
