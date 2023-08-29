@@ -97,7 +97,7 @@ In addition, if "mf" is specified as argument, the scripts move jobs that failed
 
 Note that checkProd.csh does not catch all possible failures, as some job fail without reporting an exit status !=0.
 
-### Debugging failures
+## Debugging failures
 If a large fraction of chunk fail, please inspect the log files to determine the cause of the failures. Failures fall broadly into a few categories:
   * Files that are not accessible: an error appears right after attempting to open the file, possibly after several retries and/or after the open is attempted at different sites. Specifying the global redirector may help in this case (see below) as it may pick a replica in a different site.
   * Corrupted files: the file is opened, and some events are processed, but some read error happens in the middle. These can be due to corrupted replicas in some of the sites, or communication issues with the remote sites. Also in this case, Specifying the global redirector may help
