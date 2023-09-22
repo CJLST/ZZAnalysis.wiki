@@ -118,11 +118,28 @@ If the failure is due to a file access error, do the following:
 * If you suspect the file is not accessible or corrupted try copying the file locally: <br/>
   `xrdcp -d 1 -f root://cms-xrd-global.cern.ch//store/[...] $TMP` 
   * If the transfer fails, report it to JIRA (see below).
-  * Even if the transfer succeeds, the file may still be corrupted; this is likely the case if in the log.txt.gz the file is opened succesfully and an error appears after a number of events have been read. To verify this, obtain the checksum of the transferred file with <br/>  
+  * Even if the transfer succeeds, the file may still be corrupted; this is likely the case if in the log.txt.gz the file is opened succesfully and an error appears after a number of events have been read. To verify this, obtain the checksum of the transferred file with:
    `xrdadler32 $TMP/[file]`<br/>
     and compare it with the value reported by [das](https://cmsweb.cern.ch/das/) (search for the file path, click on "show" and search for the "adler32" value)
+* Sometimes, due to network problems, files on remote files keep failing even if copying them with xrdcp as specified above succeeds. In this case, it is possible to hack run_cfg.py to **prefetch** the files before starting the processing, adding this at the end of run_cfg.py (and REMOVING the redirector for loop added by `forceRedirector.csh`, if that is present):
+  ```
+  import os
+  for i,f in enumerate(process.source.fileNames) :
+    tempdir = "."
+    print("prefetching", f)
+    os.system("xrdcp -d 1 -f root://cmsxrootd.fnal.gov/"+f+" "+tempdir)
+    process.source.fileNames[i] = "file:"+tempdir+"/"+os.path.basename(f)
+  print("New fileNames:")
+  print(process.source.fileNames)
+  ```
+  **IMPORTANT:** this works properly only for transfer to EOS (-t option); please don't use it if the production is set up to write jobs back to the submission area, otherwise CONDOR will try to copy back the prefetched files as well!
+
 * Please note that opening the file from root via xrootd may fail for no good reason if the file is specified as command line argument; in case you want to try this please use `TFile::Open("root://cms-xrd-global.cern.ch//store/[...]")`. Even in this case, the fact that the file is opened correctly does not exclude it is bad (e.g. truncated) on the remote server.
 * Note that a file may have different replicas in different sites, so running at different times may lead to different outcome because xrootd picks a different replica. Some details on accessing a specific replica with rucio can be found in [this thread](https://cms-talk.web.cern.ch/t/unaccessible-2016ul-data-files/28607/6?u=amapane).
+* It is possible to ignore file access failures adding the following at the end of run_cfg.py:<br/>
+`process.source.skipBadFiles = True`<br/>
+This can be useful if a job keeps failing for a given file, and one wants to process the rest of the job's files nevertheless. If using this, keep in mind that the job will succeed even if not all input files have been processed!
+
 
 ### Reporting bad or unaccessible files
 Please open a ticket for files you have verified to be unaccessible or corrupted (bad checksum) on [JIRA](https://its.cern.ch/jira/projects/CMSTRANSF).
