@@ -132,7 +132,9 @@ If the failure is due to a file access error, do the following:
   print("New fileNames:")
   print(process.source.fileNames)
   ```
-  **IMPORTANT:** this works properly only for transfer to EOS (-t option); please don't use it if the production is set up to write jobs back to the submission area, otherwise CONDOR will try to copy back the prefetched files as well!
+  **IMPORTANT:** this works properly only for transfer to EOS (-t option), If the production is set up to write jobs back to the submission area, oCONDOR will try to copy back the prefetched files as well. To avoid this, please add the following to the job's batchScipt.sh, before the last line (`exit $cmsRunStatus`):
+
+`find . -type f -name "*.root" ! -name 'ZZ4lAnalysis.root' -exec rm -f {}`
 
 * Please note that opening the file from root via xrootd may fail for no good reason if the file is specified as command line argument; in case you want to try this please use `TFile::Open("root://cms-xrd-global.cern.ch//store/[...]")`. Even in this case, the fact that the file is opened correctly does not exclude it is bad (e.g. truncated) on the remote server.
 * Note that a file may have different replicas in different sites, so running at different times may lead to different outcome because xrootd picks a different replica. Some details on accessing a specific replica with rucio can be found in [this thread](https://cms-talk.web.cern.ch/t/unaccessible-2016ul-data-files/28607/6?u=amapane).
