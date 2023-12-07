@@ -132,7 +132,8 @@ If the failure is due to a file access error, do the following:
   print("New fileNames:")
   print(process.source.fileNames)
   ```
-  **IMPORTANT:** this works properly only for transfer to EOS (-t option), If the production is set up to write jobs back to the submission area, oCONDOR will try to copy back the prefetched files as well. To avoid this, please add the following to the job's batchScipt.sh, before the last line (`exit $cmsRunStatus`):
+  **IMPORTANT:** this is sufficient for job sets created with the -t transfer to EOS) option. 
+If the production is set up to write jobs back to the submission area, CONDOR will try to copy back the prefetched files as well. To avoid this, please add the following to the job's batchScipt.sh, before the last line (`exit $cmsRunStatus`):
 
 `find . -type f -name "*.root" ! -name 'ZZ4lAnalysis.root' -exec rm -f {}`
 
