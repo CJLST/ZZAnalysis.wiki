@@ -38,6 +38,10 @@ Output files are nanoAOD with additional variables for leptons, FSR, ZZ candidat
   * `GenZZ_Z1l1Idx` etc. = index of the 4 gen leptons in the GenPart collection (pre-FSR)
   * `FsrPhoton_genFsrIdx`: index of GenPart matched to photons in the FsrPhoton collection (closest gen FSR from Z->l)
   * *to be added: associated leptons, bosons...*
+* gen-level information for fiducial measurements: [genFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/genFiller.py)
+  * `FidZZ_*: gen-level candidate for the fiducial selection
+  * `FidDressedLeps_*`: dressed leptons for the fiducial sel
+  * `passedFiducial`: true for events that pass fiducial sel
 * MC event weights
   * ...
 
