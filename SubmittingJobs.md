@@ -133,7 +133,7 @@ If the failure is due to a file access error, do the following:
   print(process.source.fileNames)
   ```
   **IMPORTANT:** this is sufficient for job sets created with the -t transfer to EOS) option. 
-If the production is set up to write jobs back to the submission area, CONDOR will try to copy back the prefetched files as well. To avoid this, please add the following to the job's batchScipt.sh, before the last line (`exit $cmsRunStatus`):
+If the production is set up to write jobs back to the submission area, CONDOR will try to copy back the prefetched files as well. To avoid this, please add the following to `batchScript.sh` script within each of the concerned chunks, before the last line (`exit $cmsRunStatus`):
 
 `find . -type f -name "*.root" ! -name 'ZZ4lAnalysis.root' -exec rm -f {}`
 
