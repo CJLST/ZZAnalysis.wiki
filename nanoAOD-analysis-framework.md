@@ -42,8 +42,8 @@ Output files are nanoAOD with additional variables for leptons, FSR, ZZ candidat
   * `FidZZ_*: gen-level candidate for the fiducial selection
   * `FidDressedLeps_*`: dressed leptons for the fiducial sel
   * `passedFiducial`: true for events that pass fiducial sel
-* MC event weights
-  * ...
+
+**Full, up-to-date auto-generated documentation of all tree content is available [here](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/test/ZZ4lNanoDoc.md).**
 
 
 
