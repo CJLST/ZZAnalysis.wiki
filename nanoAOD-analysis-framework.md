@@ -69,7 +69,7 @@ We store information on passed paths, taking into accound precedence rules for d
   * `HLT_passZZ4l`: the event passes the trigger and the PD precedence veto rules
   * `HLT_passZZ4lEle`, `HLT_passZZ4lMu`, `HLT_passZZ4lMuEle`: the event passes the ele, mu, or MuEle triggers
 
-#### MC truth information: 
+#### MC truth information ([GenZZ](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/test/ZZ4lNanoDoc.md#genzz) block)
 Filled in [mcTruthAnalyzer.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/mcTruthAnalyzer.py):
   * `GenZZ_FinalState` = product of pdgId's of the four leptons from ZZ
   * `GenZZ_mass` = mass of the 4l system (pre-FSR)
@@ -77,9 +77,10 @@ Filled in [mcTruthAnalyzer.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/Nan
   * `FsrPhoton_genFsrIdx`: index of GenPart matched to photons in the FsrPhoton collection (closest gen FSR from Z->l)
   * *to be added: associated leptons, bosons...*
 
-#### Gen-level information for fiducial measurements
+#### Gen-level information for fiducial measurements ([FidZ](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/test/ZZ4lNanoDoc.md#fidz), [FidZZ](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/test/ZZ4lNanoDoc.md#fidzz) and [FidDressedLeps](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/test/ZZ4lNanoDoc.md#fiddressedleps) blocks)
 Filled in [genFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/genFiller.py)
-  * `FidZZ_*: gen-level candidate for the fiducial selection
+  * `FidZZ_*: gen-level ZZ candidate for the fiducial selection
+  * `FidZ_*: gen-level Z candidates for the fiducial selection
   * `FidDressedLeps_*`: dressed leptons for the fiducial sel
   * `passedFiducial`: true for events that pass fiducial sel
 
@@ -97,11 +98,13 @@ where:
   * `KFactor_EW_qqZZ_Weight`: EW K-factor for qqZZ only. **NOTE:** implementation of this is currently missing, so this is currently 1.
   * `ggH_NNLOPS_Weight`: reweighting of ggH for njets and pT
 
-**Note that `overallEventWeight` should be multiplied by the data/MC efficiency for the chosen candidate, i.e. `ZZCand_dataMCWeight[bestCandIdx]`.**
+**Note that `overallEventWeight` should be multiplied by the data/MC efficiency for the chosen candidate**, i.e.:
+```ZZCand_dataMCWeight[bestCandIdx]```
 
 #### Normalization of event weights
 The sum of weights for all events is stored in the Runs tree in the nanoAOD file.
 A helper to extract the normalization is available [here](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/tools.py#L82).
+
 Cf [usage example](https://github.com/CJLST/ZZAnalysis/blob/02d116c45c56da8be40c8e4d9f7119f10dcc0fe5/NanoAnalysis/test/NanoPlotter/H4l_fill.py#L78).
 
 
