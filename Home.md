@@ -9,15 +9,12 @@ The standard configuration of the tree builder is given in [AnalysisStep/test/an
 
 # Branches/tags
 Currently active branches/tags (sample folders in the group's EOS folder)
-* [Run2_CutBased_BTag16](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_BTag16/): **HIG-19-001**; samples: `RunIILegacy/200205_CutBased/` (MC); `RunIILegacy/200430_LegacyRun2`/ (data). Frozen.
-* [Run2_CutBased_UL](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_UL/): Run II differential analysis (**HIG-21-009**). Samples: `RunIIUL/` (tag: [UL-DifferentialProd](https://github.com/CJLST/ZZAnalysis/tree/UL-DifferentialProd)). Different selection for the best ZZ candidate, byBestZ1bestZ2 instead of byBestKD.
-* [**Run2UL_22**](https://github.com/CJLST/ZZAnalysis/tree/Run2UL_22/):  (current default branch): development for upcoming UL analyses: high-mass, off-shell
-* [Run2UL_22_nano](https://github.com/CJLST/ZZAnalysis/tree/Run2UL_22_nano/): based and synchronized to Run2_UL22; development of a nanoAOD-based framework. _This is being phased out to be replaced by the Run3 branch_.
-* [**Run3**](https://github.com/CJLST/ZZAnalysis/tree/Run3/): based on Run2_UL22_nano; port to CMSSW 12 and python3; intended to run on Run3 miniAOD data/MC; this also includes the nanoAOD analysis framework, supporting both Run2 and Run3 data/MC.
-
+* [**Run2UL_22**](https://github.com/CJLST/ZZAnalysis/tree/Run2UL_22/):  (current default branch): development for upcoming Run2 UL analyses: high-mass, off-shell
+* [**Run3**](https://github.com/CJLST/ZZAnalysis/tree/Run3/): Port to CMSSW 13 and python3; intended to run on Run3 data/MC, both with the "classic" miniAOD fwk and with the new one based on nanoAODs [(NanoAnalysis)](https://github.com/CJLST/ZZAnalysis/tree/Run3/NanoAnalysis).
 
 Branches used for past results:
-* [list to be filled]
+* [Run2_CutBased_BTag16](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_BTag16/): **HIG-19-001**; samples: `RunIILegacy/200205_CutBased/` (MC); `RunIILegacy/200430_LegacyRun2`/ (data). Frozen.
+* [Run2_CutBased_UL](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_UL/): Run II differential analysis (**HIG-21-009**). Samples: `RunIIUL/` (tag: [UL-DifferentialProd](https://github.com/CJLST/ZZAnalysis/tree/UL-DifferentialProd)). Different selection for the best ZZ candidate, byBestZ1bestZ2 instead of byBestKD.
 
 # Synchronization
 In order to run synchronization as described in [the sync wiki page](https://twiki.cern.ch/twiki/bin/viewauth/CMS/HiggsZZ4l2015Sync), the file [AnalysisStep/test/analyzer_7XSync.py](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/analyzer_7XSync.py) can be run interactively. This produces one tree (ZZ4lAnalysis.root). The script AnalysisStep/test/synchronizer.py runs on the tree and produces the synchronization file. A second script `synchronizerCR.py` produces sync files for CRs (DY sync samples should be selected, and filling of CRs must be activated in analyzer_7XSync.py for this purpose).
@@ -30,4 +27,4 @@ A list of samples to be processed is maintained in the files AnalysisStep/test/p
 Starting from this list, some scripts are available to process all samples on the CERN batch system. For details see the [Submitting Jobs page](SubmittingJobs).
 
 # NanoAOD framework
-A simple nanoAOD framework based on nanoAODTools is under development in branch [Run2_UL22_nano](https://github.com/CJLST/ZZAnalysis/tree/Run2UL_22_nano). See [this page](https://github.com/CJLST/ZZAnalysis/wiki/nanoAOD-analysis-framework) for details.
+A simple nanoAOD framework based on nanoAODTools is under development in branch [Run3](https://github.com/CJLST/ZZAnalysis/tree/Run3). See [this page](https://github.com/CJLST/ZZAnalysis/wiki/nanoAOD-analysis-framework) for details.
