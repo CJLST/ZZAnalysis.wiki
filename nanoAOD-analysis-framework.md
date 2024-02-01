@@ -101,14 +101,23 @@ where:
 **Note that `overallEventWeight` should be multiplied by the data/MC efficiency for the chosen candidate**, i.e.:
 ```ZZCand_dataMCWeight[bestCandIdx]```
 
-#### Normalization of event weights
+### Normalization of event weights
 The sum of weights for all events is stored in the Runs tree in the nanoAOD file.
 A helper to extract the normalization is available [here](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/tools.py#L82).
 
 Cf [usage example](https://github.com/CJLST/ZZAnalysis/blob/02d116c45c56da8be40c8e4d9f7119f10dcc0fe5/NanoAnalysis/test/NanoPlotter/H4l_fill.py#L78).
 
+## Re-producing nanoAODs from miniAODs
+For testing and development, it may be necessary to privately produce nanoAODs with additions/changes. Instructions are available [here](https://gitlab.cern.ch/cms-nanoAOD/nanoaod-doc/-/wikis/Instructions/Private%20production). 
 
+Specifically, for nano v12 MC (current version of our datasets):
 
+`setenv GT 130X_mcRun3_2022_realistic_v5
+setenv ERA Run3
+cmsDriver.py NANO -s NANO --mc --conditions ${GT} --era ${ERA} --eventcontent NANOAODSIM --datatier NANOAODSIM --customise_commands="process.add_(cms.Service('InitRootHandlers', EnableIMT = cms.untracked.bool(False)));process.MessageLogger.cerr.FwkReport.reportEvery=1000" -n -1 --no_exec
+`
+
+This produces a configuration `NANO_NANO.py` that can be edited to set the input sample and run with `cmsRun`.
 
 
 
