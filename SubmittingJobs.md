@@ -36,11 +36,8 @@ One can comment lines to select which samples to run on.
 BONUS: Just before submitting the jobs, it's a time-saving trick to check the status of the server that will submit on your behalf (called bigbirdXX). First, type:
 `condor_status -schedd`
 Then, look for the bigbirdXX with the least amount of jobs running and switch your machine to that one by typing:
-    ```
-    export _condor_SCHEDD_HOST="bigbirdXX.cern.ch"
-
-    export _condor_CREDD_HOST="bigbirdXX.cern.ch" 
-    ```  
+`export _condor_SCHEDD_HOST="bigbirdXX.cern.ch"`;`export _condor_CREDD_HOST="bigbirdXX.cern.ch"`
+  
 4. Check how many jobs are still running or pending  on Condor:
     ```
     condor_q
