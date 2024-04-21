@@ -153,6 +153,6 @@ Please open a ticket for files you have verified to be unaccessible or corrupted
 An example of such a report can be found [here](https://its.cern.ch/jira/browse/CMSTRANSF-694).
 
 ## Debugging Condor problems
-If jobs take forever to start, or go to HOLD state, please refer to this [debigging guide](https://indico.cern.ch/event/611296/contributions/2604409/attachments/1473514/2281097/EUCW17-Debugging.pdf).
+If jobs take forever to start, or go to HOLD state, please refer to this [debugging guide](https://indico.cern.ch/event/611296/contributions/2604409/attachments/1473514/2281097/EUCW17-Debugging.pdf).
 
 
