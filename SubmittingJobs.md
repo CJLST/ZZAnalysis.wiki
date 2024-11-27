@@ -102,7 +102,11 @@ In addition, if "mf" is specified as argument, the scripts move jobs that failed
 Note that checkProd.csh does not catch all possible failures, as some job fail without reporting an exit status !=0.
 
 ## Debugging failures
-If a large fraction of chunk fail, please inspect the log files to determine the cause of the failures. Failures fall broadly into a few categories:
+If a large fraction of chunk fail, please inspect the log files to determine the cause of the failures. 
+* The files in the `log/` subfolder contain the Condor log/errors, these may be useful to understand what happened on the Condor node, but generally don't contain the details of the error
+* The actual output of the job is in the file log.txt.gz. Note that this is to be found in the destination folder on EOS if the -t option has been specified. The actual error must be searched for here (file access errors, segmentation violation, runtime errors, etc).
+
+Failures fall broadly into a few categories:
   * Files that are not accessible: an error appears right after attempting to open the file, possibly after several retries and/or after the open is attempted at different sites. Specifying the global redirector may help in this case (see below) as it may pick a replica in a different site.
   * Corrupted files: the file is opened, and some events are processed, but some read error happens in the middle. These can be due to corrupted replicas in some of the sites, or communication issues with the remote sites. Also in this case, Specifying the global redirector may help
   * CONDOR kills the job because it exceeeds resource usage; this is generally apparent from the files in the log/ folder
@@ -116,26 +120,24 @@ If a large fraction of chunk fail, please inspect the log files to determine the
     * resubmit the job; 
     * if the output is still missing try remaking the chunks in a different folder without the -t option and resubmit the failing one alone, 
 
+### Specific solutions processing failures for the miniAOD framework
 If the failure is due to a file access error, do the following:
-* **Specify a redirector explicitly**, and resubmit the job. _This is the first thing to be tried in general_.<br/>
-  A script to patch chunks is available [here](https://github.com/CJLST/ZZAnalysis/blob/Run2UL_22/AnalysisStep/scripts/forceRedirector.csh). 
+* **Specify a redirector explicitly**, and resubmit the job. _**This is the first thing to be tried in general**_.<br/>
+  A script to patch chunks is available; within the folder containing the Chunks to be modified, run
+```
+forceRedirector.csh
+```
 * If you suspect the file is not accessible or corrupted try copying the file locally: <br/>
   `xrdcp -d 1 -f root://cms-xrd-global.cern.ch//store/[...] $TMP` 
   * If the transfer fails, report it to JIRA (see below).
   * Even if the transfer succeeds, the file may still be corrupted; this is likely the case if in the log.txt.gz the file is opened succesfully and an error appears after a number of events have been read. To verify this, obtain the checksum of the transferred file with:
    `xrdadler32 $TMP/[file]`<br/>
     and compare it with the value reported by [das](https://cmsweb.cern.ch/das/) (search for the file path, click on "show" and search for the "adler32" value)
-* Sometimes, due to network problems, files on remote files keep failing even if copying them with xrdcp as specified above succeeds. In this case, it is possible to hack run_cfg.py to **prefetch** the files before starting the processing, adding this at the end of run_cfg.py (and REMOVING the redirector for loop added by `forceRedirector.csh`, if that is present):
-  ```
-  import os
-  for i,f in enumerate(process.source.fileNames) :
-    tempdir = "."
-    print("prefetching", f)
-    os.system("xrdcp -d 1 -f root://cmsxrootd.fnal.gov/"+f+" "+tempdir)
-    process.source.fileNames[i] = "file:"+tempdir+"/"+os.path.basename(f)
-  print("New fileNames:")
-  print(process.source.fileNames)
-  ```
+* Sometimes, due to network problems, files on remote files keep failing even if copying them with xrdcp as specified above succeeds. In this case, it is possible to tweak the affected chunks to **prefetch** the input files before starting the processing.
+For this purpose, run:
+```
+forcePrefetch.csh
+```
   **IMPORTANT:** this is sufficient for job sets created with the -t transfer to EOS) option. 
 If the production is set up to write jobs back to the submission area, CONDOR will try to copy back the prefetched files as well. To avoid this, please add the following to `batchScript.sh` script within each of the concerned chunks, before the last line (`exit $cmsRunStatus`):
 
@@ -146,7 +148,6 @@ If the production is set up to write jobs back to the submission area, CONDOR wi
 * It is possible to ignore file access failures adding the following at the end of run_cfg.py:<br/>
 `process.source.skipBadFiles = True`<br/>
 This can be useful if a job keeps failing for a given file, and one wants to process the rest of the job's files nevertheless. If using this, keep in mind that the job will succeed even if not all input files have been processed!
-
 
 ### Reporting bad or unaccessible files
 Please open a ticket for files you have verified to be unaccessible or corrupted (bad checksum) on [JIRA](https://its.cern.ch/jira/projects/CMSTRANSF).
