@@ -153,6 +153,30 @@ This can be useful if a job keeps failing for a given file, and one wants to pro
 Please open a ticket for files you have verified to be unaccessible or corrupted (bad checksum) on [JIRA](https://its.cern.ch/jira/projects/CMSTRANSF).
 An example of such a report can be found [here](https://its.cern.ch/jira/browse/CMSTRANSF-694).
 
+In case a sample is present only at tape, one can try transferring the sample to T1 or T2 sites via [rule](https://cmsdmops.docs.cern.ch/Users/Subscribe%20data/) auto-approval. First you need to setup the RUCIO client following these [steps](https://twiki.cern.ch/twiki/bin/viewauth/CMS/Rucio). Basically setting up the RUCIO client comes down to these four commands which you should run from lxplus command line:
+
+```
+source /cvmfs/cms.cern.ch/cmsset_default.sh  #Optional: Not required by members of the zh group 
+source /cvmfs/cms.cern.ch/rucio/setup-py3.sh
+voms-proxy-init -voms cms -rfc -valid 192:00
+export RUCIO_ACCOUNT=`whoami` # Or your CERN username if it differs
+```
+
+As a second step you need to run these commands for each sample (here shown for one specific sample) which is on tape:
+
+```
+rucio add-rule \
+    cms:/QCD_Pt_470to600_TuneCP5_13TeV_pythia8/RunIISummer20UL18NanoAODv9-20UL18JMENano_106X_upgrade2018_realistic_v16_L1v1-v1/NANOAODSIM \
+    1 \
+    'rse_type=DISK&cms_type=real\tier=3\tier=0' \
+    --lifetime 86400 \
+    --activity "User AutoApprove" \
+    --ask-approval \
+    --grouping 'ALL' \
+    --comment "Details for use, ticket reference if any"
+```
+In this exaple a transfer request for one specific sample (/QCD_Pt_470to600_TuneCP5_13TeV_pythia8/RunIISummer20UL18NanoAODv9-20UL18JMENano_106X_upgrade2018_realistic_v16_L1v1-v1/NANOAODSIM) was made. What these lines mean, and other options, you can find [here](https://cmsdmops.docs.cern.ch/Users/Subscribe%20data/). In short: Note that at the end of each line there's a backslash `\`. Flag `--grouping 'ALL'` prevents fragmentation of data across multiple RSEs. Lifetime should be set carefully, as this is a lifetime of a rule, expressed in seconds. Line `'rse_type=DISK&cms_type=real\tier=3\tier=0' \` is recommendation and excludes tier 3 and 0, meaning the sample will be transferred to either tier 1 or tier 2 disk. It may happen that some samples need to be transferred to a specific site, e.g. T2 (excluding T1 also). The transfer should be done within couple of days at most. Upon running these commands, you will be notified via email about the submission of the request. In this email you will find a link which takes you to a page of the created rule, where you can see the status of the sample, but also modify the rule.
+
 ## Debugging Condor problems
 If jobs take forever to start, or go to HOLD state, please refer to this [debugging guide](https://indico.cern.ch/event/611296/contributions/2604409/attachments/1473514/2281097/EUCW17-Debugging.pdf).
 
