@@ -15,7 +15,7 @@ The full documentation the tree content is available [in this auto-generated fil
 Details on additional variables in the Events tree:
 
 #### Signal region candidates ([ZZCand](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/test/ZZ4lNanoDoc.md#zzcand) block)
-Filled in (ZZFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/ZZFiller.py).
+Filled in [ZZFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/ZZFiller.py).
 **Each event may contain zero, one, or more SR candidates**, depending on how the job is configured.  The "best candidate" in the event is the one with index `bestCandIdx`. A value of -1 means the event has no SR candidate; bestCandIdx should therefore always be checked:
 ```
 theZZ = None
