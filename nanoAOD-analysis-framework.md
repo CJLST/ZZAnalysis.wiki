@@ -29,7 +29,7 @@ Only for the best candidate in the event, some extra information is addedx added
 (more to be added; eg jets etc)
 
 #### Z+LL control region candidates ([ZLLCand](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/test/ZZ4lNanoDoc.md#zllcand) block) 
-Also filled in (ZZFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/ZZFiller.py).
+Also filled in [ZZFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/ZZFiller.py).
 
 ZLL CR candidates for all CRs (SS, 2P2F, 3P1F, SIP) are stored toghether in this block, and only for events with no SR candidate.
 At most 1 candidate per CR is stored. The block can therefore contain between zero, and 4 candidates. The candidate to be used for each specific CR is given by the variables:
@@ -39,13 +39,13 @@ At most 1 candidate per CR is stored. The block can therefore contain between ze
     * `ZLLbestSIPCRIdx`: ditto, for SIP method CR
 
 #### Z candidates passing full selection ([ZCand](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/test/ZZ4lNanoDoc.md#zcand) block) 
-Also filled in (ZZFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/ZZFiller.py).
+Also filled in [ZZFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/ZZFiller.py).
 
 This block includes Z candidates passing the SR selection requirements (full lepton selection, mass cuts). It is stored so that other collections can refer to Zs in the event (eg: Z+L collection, extra Zs in categorization).
 The variable `bestZIdx` stores the index of the "best Z" in the event, defined as the one with mass closest to m_Z.
 
 #### Z+L control region candidates ([ZLCand](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/test/ZZ4lNanoDoc.md#zlcand) block) 
-Also filled in (ZZFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/ZZFiller.py).
+Also filled in [ZZFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/ZZFiller.py).
 
 Z+L candidates are made in events with a Z passing the full selection + exactly one lepton passing the relaxed selection. By construction, an event with a Z+L candidate can therefore not contain SR or ZLL CR candidates.
 For this CR, 
