@@ -23,7 +23,7 @@ if bestCandIdx >=0 :
    ZZs = Collection(event, 'ZZCand')
    theZZ = ZZs[bestCandIdx]
 ```
-Only for the best candidate in the event, some extra information is addedx added in [ZZFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/ZZExtraFiller.py), to be used for categorization:
+Only for the best candidate in the event, some extra information is addedx added in [ZZExtraFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/ZZExtraFiller.py), to be used for categorization:
 * `ZZCand_nExtraLep`: number of extra leptons
 * `ZZCand_nExtraLep`: number of extra Zs
 (more to be added; eg jets etc)
