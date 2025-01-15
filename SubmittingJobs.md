@@ -45,6 +45,7 @@ Then, look for the bigbirdXX with the least amount of jobs running; pass the sch
     ```
     condor_q
     ```
+(if a specific scheedd was specified in the point above, you have to either specify it with `-name bigbirdXX` or set the `_CONDOR_SCHEDD_HOST` environment variable)
 
 5. Once the jobs are done, from the same folder (_regardless_ of whether the option -t mentioned above is used or not)
     ```
