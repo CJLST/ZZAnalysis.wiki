@@ -86,8 +86,11 @@ Then, look for the bigbirdXX with the least amount of jobs running; pass the sch
 **execute**: reserved for future development.<br>
 **dataset,prefix**:<br/>
 If prefix = `dbs`, dataset is assumed to be the dataset name and the list of files is taken from das.<br/>
+If prefix = `dbs-user`, dataset is assumed to be the dataset name and the list of files is taken from das using the prod/phys03 user instance.<br/>
+If prefix = `list`, dataset is understood as the local path of a text file with the list of input files.<br/>
+If prefix = `local`, dataset is understood as the full path of a single file (accessible on afs or eos) <br/>
 If prefix = `source.fileNames`, the list of files present in the .py file is used and splitted across jobs (miniAOD jobs only)<br/>
-Otherwise, the string "prefix+dataset" is assumed to be an EOS path.<br/>
+Otherwise, the string "prefix+dataset" is assumed to be an EOS/xrootd path to a folder where files are located.<br/>
 **pattern**: reserved for future development.<br>
 **splitLevel**: number of files per job.<br>
 **::variables**: list of additional python variables to be set for this specific sample. Special variables:<br/>
