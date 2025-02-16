@@ -81,13 +81,18 @@ Then, look for the bigbirdXX with the least amount of jobs running; pass the sch
 # Notes for advanced usage
 ### CSV file field specification
 **identifier**: name given to the sample.<br>
-**process**: reserved for future development.<br>
+**process**: Used to group samples by physics process (feature currently unused in ZZAnalysis)<br>
 **crossSection, BR**: The xsection weight in the trees will be set using xsection\*BR. The two values are kept separate just for logging reasons as only their product is used, so one can directly set the product in the crossSection field, use BR for the filter efficiency, etc.<br>
 **execute**: reserved for future development.<br>
-**dataset,prefix**: if prefix = dbs, dataset is assumed to be the dataset name and the list of files is taken from das. Otherwise, the string "prefix+dataset" is assumed to be an EOS path.<br>
+**dataset,prefix**:<br/>
+If prefix = `dbs`, dataset is assumed to be the dataset name and the list of files is taken from das.<br/>
+If prefix = `source.fileNames`, the list of files present in the .py file is used and splitted across jobs (miniAOD jobs only)<br/>
+Otherwise, the string "prefix+dataset" is assumed to be an EOS path.<br/>
 **pattern**: reserved for future development.<br>
 **splitLevel**: number of files per job.<br>
-**::variables**: list of additional python variables to be set for this specific sample.<br>
+**::variables**: list of additional python variables to be set for this specific sample. Special variables:<br/>
+PD: Primary dataset in data. (Muon, EGamma, etc); determines trigger requirements to be applied. Use "Any" to use the OR of all triggers in data. If not set or empty, the sample is assumed to be MC.<br/>
+JOBTYPE: if set to nanoAOD, the job is configured to run on nanoAODs. If not set, the code tries to determine the input type from the input file names.<br/>
 **::pyFragments**: list of additional python snippets to be loaded for this specific sample (eg json); assumed to be found in the pyFragments subdir.<br>
 **comment**: A text comment
 
