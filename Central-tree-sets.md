@@ -13,4 +13,4 @@ This page lists "official"
 ## NanoAOD tree sets
 | CADI line(s) | tree path | Branch| ZZAnalysis tag or commit ID | Custom settings| notes |
 | - | - | - | - | - | - |
-| HIG-24-013 | ... | [Run3](https://github.com/CJLST/ZZAnalysis/tree/Run3/) | ... | Best cand by Z1/Z2 | Final |
+| HIG-24-013 | `RunIII_byZ1Z2/240820`| [Run3](https://github.com/CJLST/ZZAnalysis/tree/Run3/) | [HIG-24-013](https://github.com/CJLST/ZZAnalysis/tree/HIG-24-013) (id: 1d3c7b6) | Best cand by Z1/Z2 | Final |
