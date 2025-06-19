@@ -1,4 +1,4 @@
-This page lists "official"
+This page lists "official" CJLST tree sets for different results and the corresponding settings.
 
 **Tree paths** are relative to the CJLST EOS area.
 
@@ -7,8 +7,9 @@ This page lists "official"
 | - | - | - | - | - | - |
 | [HIG-19-001](https://cms.cern.ch/iCMS/analysisadmin/cadilines?line=HIG-19-001) | MC: `RunIILegacy/200205_CutBased/`<br/> Data: `RunIILegacy/200430_LegacyRun2/` | [Run2_CutBased_BTag16](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_BTag16/) | [HIG-19-001](https://github.com/CJLST/ZZAnalysis/releases/tag/HIG-19-001) | - | Final  |
 | [HIG-21-009](https://cms.cern.ch/iCMS/analysisadmin/cadilines?line=HIG-21-009) | `RunIIUL/` | [Run2_CutBased_UL](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_UL/) |  [UL-DifferentialProd](https://github.com/CJLST/ZZAnalysis/tree/UL-DifferentialProd) | Best cand by Z1/Z2 | Final |
-| HIG-23-011 | ??? | [Run2UL_22](https://github.com/CJLST/ZZAnalysis/tree/Run2UL_22/) | ??? | ??? | ??? |
-| HIG-24-002 | ??? | [Run2UL_22](https://github.com/CJLST/ZZAnalysis/tree/Run2UL_22/) | ??? | ??? | ??? |
+| [HIG-24-002](https://cms.cern.ch/iCMS/analysisadmin/cadilines?line=HIG-24-002) | `Run2UL_22_apr23/` | [Run2UL_22](https://github.com/CJLST/ZZAnalysis/tree/Run2UL_22/) | MC and 2016-2017 data: [ab6f5ba3](https://github.com/CJLST/ZZAnalysis/commit/ab6f5ba3)<br/>2018 data: [15d969ea](https://github.com/CJLST/ZZAnalysis/commit/15d969ea) | ??? | Final version. Note: 2018 data were reprocessing with updated GT, the corresponding folder now has a softlink to the reprocessed version. |
+| [HIG-23-011](https://cms.cern.ch/iCMS/analysisadmin/cadilines?line=HIG-23-011) | Same as HIG-24-002 | 
+
 
 ## NanoAOD tree sets
 | CADI line(s) | tree path | Branch| ZZAnalysis tag or commit ID | Custom settings| notes |
