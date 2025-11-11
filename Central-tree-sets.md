@@ -15,3 +15,4 @@ This page lists "official" CJLST tree sets for different results and the corresp
 | CADI line(s) | tree path | Branch| ZZAnalysis tag or commit ID | Custom settings| notes |
 | - | - | - | - | - | - |
 | [HIG-24-013](https://cms.cern.ch/iCMS/analysisadmin/cadilines?line=HIG-24-013) | `RunIII_byZ1Z2/240820`| [Run3](https://github.com/CJLST/ZZAnalysis/tree/Run3/) | [HIG-24-013](https://github.com/CJLST/ZZAnalysis/tree/HIG-24-013) (id: 1d3c7b6) | Best cand by Z1/Z2 | Final |
+| [HIG-25-015](https://cms.cern.ch/iCMS/analysisadmin/cadilines?id=3064&ancode=HIG-25-015&tp=an&line=HIG-25-015) | `RunIII_byZ1Z2/031125`| [Run3](https://github.com/CJLST/ZZAnalysis/tree/Run3/) | [HIG-25-015](https://github.com/CJLST/ZZAnalysis/tree/Run3) (id: a3d06bb) | Best cand by Z1/Z2 | 2022 + 2023 - Not final |
