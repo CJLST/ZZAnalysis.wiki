@@ -79,6 +79,14 @@ Then, look for the bigbirdXX with the least amount of jobs running; pass the sch
 7. For data, `haddData.py` can be used to merge the different PDs.
 
 # Notes for advanced usage
+### Customizing jobs for STXS analysis
+Some modifications are required for STXS analysis:
+- `STXS_probs.py` should be added to the `::pyFragments` column in each of the samples in the csv file
+- the best candidate selection must be done by KD and not by Z masses; for this purpose one has to either add `bestCandByMELA=True` in the `::variables` column of the csv file for each sample, or specify it when creating samples: 
+```
+batch_Condor.py samples_2022EE_MC.csv -a "bestCandByMELA=True"
+```
+
 ### CSV file field specification
 **identifier**: name given to the sample.<br>
 **process**: Used to group samples by physics process (feature currently unused in ZZAnalysis)<br>
