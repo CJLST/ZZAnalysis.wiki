@@ -4,8 +4,8 @@ Information on checking out the package is given in the [project main page](http
 
 # Branches/tags
 Currently active branches/tags: 
-* [**Run3**](https://github.com/CJLST/ZZAnalysis/tree/Run3/): **HIG-24-013** and subsequent papers. Port to CMSSW 13 and python3; intended to run on Run3 data/MC with the new fwk based on nanoAODs [(NanoAnalysis)](https://github.com/CJLST/ZZAnalysis/tree/Run3/NanoAnalysis). The Run2 miniAOD fwk is only partially supported, for cross-checks and validation, but not actively developed.
-* [**Run2UL_22**](https://github.com/CJLST/ZZAnalysis/tree/Run2UL_22/):  (current default branch): developments for upcoming Run2 UL analyses: high-mass, off-shell
+* [**Run3**](https://github.com/CJLST/ZZAnalysis/tree/Run3/): Current default branch. **HIG-24-013** and subsequent Run3 papers. Port to CMSSW 13 and python3; intended to run on Run3 data/MC with the new fwk based on nanoAODs [(NanoAnalysis)](https://github.com/CJLST/ZZAnalysis/tree/Run3/NanoAnalysis). The Run2 miniAOD fwk is only partially supported, for cross-checks and validation, but not actively developed.
+* [**Run2UL_22**](https://github.com/CJLST/ZZAnalysis/tree/Run2UL_22/):  Final version for Run2 UL analyses.
 
 Branches used for past results:
 * [**Run2_CutBased_BTag16**](https://github.com/CJLST/ZZAnalysis/tree/Run2_CutBased_BTag16/): Used for **HIG-19-001**. Frozen.
