@@ -80,11 +80,9 @@ Then, look for the bigbirdXX with the least amount of jobs running; pass the sch
 
 # Notes for advanced usage
 ### Customizing jobs for STXS analysis
-Some modifications are required for STXS analysis:
-- `STXS_probs.py` should be added to the `::pyFragments` column in each of the samples in the csv file
-- the best candidate selection must be done by KD and not by Z masses; for this purpose one has to either add `bestCandByMELA=True` in the `::variables` column of the csv file for each sample, or specify it when creating samples: 
+To set up jobs for STXS (adding probabilities, setting the best candidate selection by KD and not by Z masses), use e.g.:
 ```
-batch_Condor.py samples_2022EE_MC.csv -a "bestCandByMELA=True"
+batch_Condor.py -a "STXS_probs.py" samples_2022EE_MC.csv 
 ```
 
 ### CSV file field specification
