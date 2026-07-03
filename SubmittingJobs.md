@@ -12,21 +12,16 @@ One can comment lines to select which samples to run on.
    ```
    voms-proxy-init --voms cms
    ```
-2. Create the job scripts (for example, the 2018 Data):
+2. Create the job scripts (for example, the 2022 Data):
     ```
-    batch_Condor.py samples_2018_Data.csv
+    batch_Condor.py samples_2022_Data.csv
     ```
-    The job scripts are creaded in a folder named PROD_\<name_of_csv_file\>_\<CJLST_framework_commit_number\>, eg. PROD_samples_2018_Data_b738728 in this case.
-    Note that **enough quota should be available** in the submit area to hold all output. This is typlically not the case in AFS home areas. Since as of today (3/2023) submission from /eos/ areas are not permitted, it is possible to specify a destination folder in /eos/home/ where jobs will transfer their output. With this option, the output is directly transferred to /eos at the end of job, which also avoids ecxcessive load to AFS. Example:
-    ```
-    batch_Condor.py samples_2018_Data.csv -t /eos/user/j/john/230426
-    ```
-    In using this option, please note that:
-    * The destination folder must be under /eos/user/. Writing to eos
-    * Subfolders are created in the destination folder, matching the production directory tree (PROD_samples[...]/Chunks)
-    * Only the .root file and job output log are transferred. the CONDOR logs are still created in the submission folder.
-    * a link to the transfer area is created in the production folder.
+    The job scripts are creaded in a folder named PROD_\<name_of_csv_file\>_\<CJLST_framework_commit_number\>, eg. PROD_samples_2022_Data_957f6ca in this case.
+    Note that **enough quota should be available** in the submit area to hold all output. This is typlically not the case in AFS home areas. For this reason **It is recommended to create the working area on the user's /eos/ area** and to use the [eossubmit schedd](https://batchdocs.web.cern.ch/local/eossubmit.html), which can be set up with:
 
+    `module load lxbatch/eossubmit`
+
+    (once in every shell). If you prefer to submit from an afs path, If it is possible to specify a destination folder in /eos/home/ where jobs will transfer their output (see "-t transfer option below").
 
 3. Submit the jobs (from lxplus; does not work from private machines):
     ```
@@ -55,7 +50,7 @@ Then, look for the bigbirdXX with the least amount of jobs running; pass the sch
 
     It **can be safely run even while jobs are still running**; jobs folders are moved only when they are fully completed.
     
-    A failure rate of ~2% is normal due to a transient problem with working nodes. To resubmit failed jobs (repeat until all jobs succeed for data; a small fraction of failures is acceptable for MC):
+    A failure rate of ~1% is normal due to a transient problem with working nodes. To resubmit failed jobs (repeat until all jobs succeed for data; a small fraction of failures is acceptable for MC):
     
     ```
     cleanup.csh
@@ -76,16 +71,33 @@ Then, look for the bigbirdXX with the least amount of jobs running; pass the sch
         ```
     * For a central production: either use -t or copy the hadded trees to a subdirectory in your CERNBox directory /eos/user/\<initial\>/\<username\>. From the CERNBox website (http://cernbox.cern.ch), find this subdirectory and share with the e-group "CJLST-hzz4l@cern.ch", then let the production coordinator know the location of the trees.
 
-7. For data, `haddData.py` can be used to merge the different PDs.
+7. For data, `haddData.py` can be used to merge the different PDs (deprecated).
+
+## Submission from AFS and `-t` transfer option
+
+It is highly recommended to create working areas on `/eos`. However, if jobs have to be submitted from an AFS area, it is possible to specify the the output to be directly transferred to /eos at the end of job, to avoid hitting the AFS quota. Example:
+    ```
+    batch_Condor.py samples_2018_Data.csv -t /eos/user/j/john/230426
+    ```
+In using this option, please note that:
+   * The destination folder must be under /eos/user/. 
+   * Subfolders are created in the destination folder, matching the production directory tree (e.g. `/eos/user/j/john/230426/2022_Data_957f6ca/ggH125_Chunk0`, etc.)
+   * a link to the transfer area is created in the production folder.
+
 
 # Notes for advanced usage
-### Customizing jobs for STXS analysis
-To set up jobs for STXS (adding probabilities, setting the best candidate selection by KD and not by Z masses), use e.g.:
+## Customizing all jobs in a csv file
+The `-a` option can be used to add variables or pyFragments to all samples, overriding values specified for variables the csv file: 
+
+`batch_Condor.py -a "bestCandByMELA=False;runMELA=False;defaultProbs.py" samples_2022EE_MC.csv`
+
+## Customizing jobs for STXS analysis
+To set up jobs for STXS (adding probabilities, setting the best candidate selection by KD and not by Z masses), use:
 ```
 batch_Condor.py -a "STXS_probs.py" samples_2022EE_MC.csv 
 ```
 
-### CSV file field specification
+## CSV file field specification
 **identifier**: name given to the sample.<br>
 **process**: Used to group samples by physics process (feature currently unused in ZZAnalysis)<br>
 **crossSection, BR**: The xsection weight in the trees will be set using xsection\*BR. The two values are kept separate just for logging reasons as only their product is used, so one can directly set the product in the crossSection field, use BR for the filter efficiency, etc.<br>
@@ -106,19 +118,15 @@ Use `Any` to apply the OR of all triggers in data.<br/>
 **::pyFragments**: list of additional python snippets to be loaded for this specific sample (eg json); assumed to be found in the pyFragments subdir.<br>
 **comment**: A text comment
 
-### resubmit.csh and grid certificates.
+## resubmit.csh and grid certificates.
 The scripts submits all jobs through CONDOR. In addition:
 * it logs the job number in the log files under log/ (useful in case the status a specific jobs need to be checked or killed)
 * it checks if a valid grid proxy is available, and in that case it makes it available to the working node. This is needed to run on samples that are not available on eos. See [here](https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookXrootdService#OpenwithRoot) for details on how to get a grid proxy.
 
-### checkProd.csh and handling of failures 
-The checkProd.csh script checks the cmsRun exit status (that is recorded in the exitStatus.txt file) and the validity of the root file after its copied it back to AFS. 
+## checkProd.csh and handling of failures 
+The checkProd.csh script checks the cmsRun exit status (that is recorded in the exitStatus.txt file) and the validity of the root file after it is copied back.
 
 It **can be safely run even while jobs are still running**; jobs folders are moved only when they are fully completed.
-
-In addition, if "mf" is specified as argument, the scripts move jobs that failed with cmsRun exit status !=0 to a folder named AAAFAIL. These can be resubmitted with the usual scheme (cd in, cleanup, resubmit); but it's a good idea to rename the folder beforehand (eg mv AAAFAIL AAARESUB1) if other jobs are still pending (otherwise rerunning checkProd.csh mf will add more failed job to the same directory.  *Be careful not to resubmit jobs that are already running!!* There is currently no protection against this. 
-
-Note that checkProd.csh does not catch all possible failures, as some job fail without reporting an exit status !=0.
 
 ## Debugging failures
 If a large fraction of chunk fail, please inspect the log files to determine the cause of the failures. 
