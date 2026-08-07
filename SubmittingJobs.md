@@ -1,12 +1,20 @@
 # Submitting jobs
 
-A list of samples to be processed is maintained in the csv files.
+A list of samples to be processed is maintained in csv files in [test/prod](https://github.com/CJLST/ZZAnalysis/tree/Run3/NanoAnalysis/test/prod).
 
-These files specify the name assigned to the sample, cross section, BR, dataset name, the number of files per job, and additional customization for each sample (JSONs, special parameters, etc); see below for more details.
+These files specify the name assigned to the sample, cross section, BR, dataset name, the number of files per job, and additional customization for each sample (flags, etc); see below for more details.
 
 One can comment lines to select which samples to run on.
 
 ### Steps for a full production:
+
+Note that **enough quota should be available** in the submit area to hold all output. This is typlically not the case in AFS home areas. For this reason **It is recommended to create the working area on the user's /eos/ area** and to use the [eossubmit schedd](https://batchdocs.web.cern.ch/local/eossubmit.html), which can be set up with:
+
+`module load lxbatch/eossubmit`
+
+(once in every shell). 
+
+It is also possible to submit from an AFS area; in this case it is possible to specify a destination folder in /eos/home/ where jobs will transfer their output (see "-t transfer option below"). This used to be the recommended approach before eossubmit became available; it is now best avoided as it often causes AFS overload problems.
 
 1. Setup your GRID credentials:
    ```
@@ -17,18 +25,14 @@ One can comment lines to select which samples to run on.
     batch_Condor.py samples_2022_Data.csv
     ```
     The job scripts are creaded in a folder named PROD_\<name_of_csv_file\>_\<CJLST_framework_commit_number\>, eg. PROD_samples_2022_Data_957f6ca in this case.
-    Note that **enough quota should be available** in the submit area to hold all output. This is typlically not the case in AFS home areas. For this reason **It is recommended to create the working area on the user's /eos/ area** and to use the [eossubmit schedd](https://batchdocs.web.cern.ch/local/eossubmit.html), which can be set up with:
+    
 
-    `module load lxbatch/eossubmit`
-
-    (once in every shell). If you prefer to submit from an afs path, If it is possible to specify a destination folder in /eos/home/ where jobs will transfer their output (see "-t transfer option below").
-
-3. Submit the jobs (from lxplus; does not work from private machines):
+3. Submit the jobs:
     ```
     cd PROD_samples_2018_Data_b738728
     resubmit_Condor.csh
     ```
-BONUS: Just before submitting the jobs, it's a time-saving trick to check the status of the server that will submit on your behalf (called bigbirdXX). First, type:
+Note: before submitting the jobs, it is possible to check the status of the server that will submit on your behalf (called bigbirdXX). First, type:
 `condor_status -schedd`
 Then, look for the bigbirdXX with the least amount of jobs running; pass the schedd number XX to the submit command:
     ```
@@ -42,36 +46,39 @@ Then, look for the bigbirdXX with the least amount of jobs running; pass the sch
     ```
 (if a specific scheedd was specified in the point above, you have to either specify it with `-name bigbirdXX` or set the `_CONDOR_SCHEDD_HOST` environment variable)
 
-5. Once the jobs are done, from the same folder (_regardless_ of whether the option -t mentioned above is used or not)
+5. Once the jobs are done, from the same folder:
     ```
     checkProd.csh
     ```
-    This checks all jobs and moves all those which finished correctly to a subfolder named AAAOK.
+    This checks all jobs and moves all those which finished correctly to a subfolder named `AAAOK`.
 
     It **can be safely run even while jobs are still running**; jobs folders are moved only when they are fully completed.
     
-    A failure rate of ~1% is normal due to a transient problem with working nodes. To resubmit failed jobs (repeat until all jobs succeed for data; a small fraction of failures is acceptable for MC):
+    A failure rate of <1% is normal due to transient problems with working nodes. Larger failure rates indicate an actual problem and should be investigated before resubmitting.
+
+    To resubmit failed jobs it is necessary to wait all jobs to be finished - it is no longer possible to resubmit failed jobs while the rest of the same processing is running (this would require some revision of scripts). If jobs are stuck, they can be killed with `condor_rm <cluster>` (kill all jobs of specified cluster) or `condor_rm -a` (kill all of your jobs).
+    Once no more jobs are running, resubmit failed ones with:
     
     ```
+    checkProd.csh
     cleanup.csh
     resubmit_Condor.csh
-    checkProd.csh
     # wait all jobs to finish
     ```
+    Repeat until all jobs succeed for data; a small fraction of failures is acceptable for MC.
 
-6. Once all jobs are finished, the trees for the different jobs need to be hadded. This can be either done locally (for private tests and production) or into standard storage for a central production
 
-    * for local adding (no -t option specified) run in the submission directory:        
-        ```
-        haddChunks.py AAAOK
-        ```
-    * If the option -t has been used to transfer the output directly to EOS, the command should be run from the eos folder.
-        ```
-        haddChunks.py PROD_samples<XXX>
-        ```
-    * For a central production: either use -t or copy the hadded trees to a subdirectory in your CERNBox directory /eos/user/\<initial\>/\<username\>. From the CERNBox website (http://cernbox.cern.ch), find this subdirectory and share with the e-group "CJLST-hzz4l@cern.ch", then let the production coordinator know the location of the trees.
+6. Once all jobs are finished, the trees for the different jobs need to be hadded:
+    ```
+    haddChunks.py <path>
+    ```
+    where `<path>` is the folder where Chunks with tree outputs are located - normally `AAAOK` in the production folder, unless the option -t has been used to transfer the output directly to EOS (see below), in that case the destination eos folder should be specified.
 
-7. For data, `haddData.py` can be used to merge the different PDs (deprecated).
+    Hadded trees are saved in the same folder as chunks. It is possible to specify a different destination with the `-a <destpath> option; for example to write directly to a different folder in your CERNBox directory /eos/user/\<initial\>/\<username\>, or in a group's area.
+
+    If you store hadded samples in a private eos folder, access to others can be granted from the CERNBox website (http://cernbox.cern.ch): find the folder and share with the e-group "CJLST-hzz4l@cern.ch".
+
+7. For data, hadding results in a separate tree for each dataset (PD, era, epoch). `haddData.py` can be used to merge the different PDs. This is deprecated: it is suggested to set up further processing to use the individual data datasets directly.
 
 ## Submission from AFS and `-t` transfer option
 
@@ -83,15 +90,31 @@ In using this option, please note that:
    * The destination folder must be under /eos/user/. 
    * Subfolders are created in the destination folder, matching the production directory tree (e.g. `/eos/user/j/john/230426/2022_Data_957f6ca/ggH125_Chunk0`, etc.)
    * a link to the transfer area is created in the production folder.
+   * The Condor `max_materialize` option is set to avoid excessive AFS overload; this may limit the efficiency of processing.
 
 
 # Notes for advanced usage
 ## Customizing all jobs in a csv file
-The `-a` option can be used to add variables or pyFragments to all samples, overriding values specified for variables the csv file: 
+There are two ways of applying customizations to all entries of a csv file without having to edit each line:
 
-`batch_Condor.py -a "bestCandByMELA=False;runMELA=False;defaultProbs.py" samples_2022EE_MC.csv`
+1. **The `-a` option**: can be used to add variables or pyFragments to all samples, overriding the values specified for individual samples:
 
-## Customizing jobs for STXS analysis
+   `batch_Condor.py -a "bestCandByMELA=False;A_VARIABLE=42;defaultProbs.py" samples_2022EE_MC.csv`
+
+2. Specifying a default value in the header line of the csv file, e.g:  
+
+   `[...],::variables=bestCandByMELA=False;A_VARIABLE=42,::pyFragments=defaultProbs.py,`
+
+   These default values _are overridden_ by variables by the values specified for individual samples
+
+Priorities thus work in this way:
+- for variables: a default value is overriden by the value specified in the sample's line, which is overriden by the value specified with `-a`
+- for pyFragments: fragments are added to the configuration in this order: default value, specified in the sample's line, specified with `-a`. Any variable specified in the pyfragments will be overriden accordingly. 
+
+Note that variables specified both excplicitly and in pyFragments may override each other in unexpected ways; it is always advisable to check the result by inspecting the output of `batch_condor.py` (prints the actual value of variables and list of pyfragments used) and running a sample jobs (look at values printed out in the initialization phase)
+
+
+### Customizing jobs for STXS analysis
 To set up jobs for STXS (adding probabilities, setting the best candidate selection by KD and not by Z masses), use:
 ```
 batch_Condor.py -a "STXS_probs.py" samples_2022EE_MC.csv 
