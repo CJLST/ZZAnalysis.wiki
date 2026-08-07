@@ -141,6 +141,8 @@ Use `Any` to apply the OR of all triggers in data.<br/>
 **::pyFragments**: list of additional python snippets to be loaded for this specific sample (eg json); assumed to be found in the pyFragments subdir.<br>
 **comment**: A text comment
 
+Default values can be specified in the first line (format line) by setting e.g. `::variables=bestCandByMELA=False;A_VARIABLE=42`; see section "[Customizing all jobs in a csv file](https://github.com/CJLST/ZZAnalysis/wiki/SubmittingJobs#customizing-all-jobs-in-a-csv-file)" 
+
 ## resubmit.csh and grid certificates.
 The scripts submits all jobs through CONDOR. In addition:
 * it logs the job number in the log files under log/ (useful in case the status a specific jobs need to be checked or killed)
