@@ -11,13 +11,13 @@ Notes:
 | Electron SS        | [eleScaleResProducer.py](github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/modules/eleScaleResProducer.py) | [eleScaleRes.py](github.com/cms-cat/nanoAOD-tools-modules/blob/master/python/modules/eleScaleRes.py) |  |  |  |  |  |  
 | Muon SS (Run2)     | [muonScaleResProducer_Rochester.py](github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/modules/muonScaleResProducer_Rochester.py) | - |  |  |  | - | - | - | - | Single syst for scale/smear |
 | Muon SS (Run3)     | [muonScaleResProducer.py](github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/modules/muonScaleResProducer.py) | [muonScaleRes.py](github.com/cms-cat/nanoAOD-tools-modules/blob/master/python/modules/muonScaleRes.py) | - | - | - |  |  |  |
-| Electron SFs        |  | - | H | H | H | H | H | H | ❌ |  |  
-| Muon SF (cut-based) |  | - | H | H | H | H | H | H | ❌ |  |
-| Muon SF (MVA)       |  | - | ❌ | ❌ | ❌ | H | H | H  | ❌ |  |
-| Jet ID                         |  |  |  |  |  |  |  |  |
-| Jet veto maps                  |  |  |  |  |  |  |  |  |
-| Jet SS             |  |  |  |  |  |  |  |  |
-| b-tagging                      |  |  |  |  |  |  |  |  |
+| Electron SFs        | [LeptonSFHelper.cc](github.com/CJLST/ZZAnalysis/blob/Run3/AnalysisStep/src/LeptonSFHelper.cc) | - | H | H | H | H | H | H | ❌ |  |  
+| Muon SF (cut-based) | [LeptonSFHelper.cc](github.com/CJLST/ZZAnalysis/blob/Run3/AnalysisStep/src/LeptonSFHelper.cc) | - | H | H | H | H | H | H | ❌ |  |
+| Muon SF (MVA)       | [LeptonSFHelper.cc](github.com/CJLST/ZZAnalysis/blob/Run3/AnalysisStep/src/LeptonSFHelper.cc) | - | ❌ | ❌ | ❌ | H | ❌ | H  | ❌ |  |
+| Jet ID              | [jetIdProducer.py](github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/modules/jetIdProducer.py) | [jetId.py](github.com/cms-cat/nanoAOD-tools-modules/blob/master/python/modules/jetId.py) |  |  |  |  |  |  |
+| Jet veto maps       | [jetVMAP.py](github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/modules/jetVMAP.py) | [jetVetoMap.py](github.com/cms-cat/nanoAOD-tools-modules/blob/master/python/modules/jetVetoMap.py) |  |  |  |  |  |  |
+| Jet JERC            | [jetJERC.py](github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/modules/jetJERC.py) | [jetCorr.py](github.com/cms-cat/nanoAOD-tools-modules/blob/master/python/modules/jetCorr.py) |  |  |  |  |  |  |
+| b-tagging           | [jetBtagProducer.py](github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/modules/jetBtagProducer.py) | [jetBtag.py](github.com/cms-cat/nanoAOD-tools-modules/blob/master/python/modules/jetBtag.py) |  |  |  |  |  |  |
 
 
 
