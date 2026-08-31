@@ -1,6 +1,10 @@
 # General information
 
-Information on checking out the package is given in the [project main page](https://github.com/CJLST/ZZAnalysis).
+A simple nanoAOD framework to implement the H4l selection, based on nanoAODTools, is maintained branch [Run3](https://github.com/CJLST/ZZAnalysis/tree/Run3). See [this page](https://github.com/CJLST/ZZAnalysis/wiki/nanoAOD-analysis-framework) for details.
+
+Information on **checking out the package** is given in the [project main page](https://github.com/CJLST/ZZAnalysis).
+
+See the [Submitting Jobs page](SubmittingJobs) for instructions on **how to use batch scripts for processing samples**.
 
 # Branches/tags
 Currently active branches/tags: 
@@ -13,14 +17,5 @@ Branches used for past results:
 
 for information on which tree sets were used for a given result, please refer to [this page](https://github.com/CJLST/ZZAnalysis/wiki/Central-tree-sets).
 
-# NanoAOD framework (for Run3)
-A simple nanoAOD framework based on nanoAODTools is maintained branch [Run3](https://github.com/CJLST/ZZAnalysis/tree/Run3). See [this page](https://github.com/CJLST/ZZAnalysis/wiki/nanoAOD-analysis-framework) for details.
 
-## Synchronization
-In order to run synchronization as described in [the sync wiki page](https://twiki.cern.ch/twiki/bin/viewauth/CMS/HiggsZZ4lRunIII#Synchronization_Exercise), customize and run the script [runSync.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/test/runSync.py). This produces a trimmed-down tree `ZZ4lSync.root` and the corresponding html documentation file, `ZZ4lSync.html`
-
-**Important:** Please note that the result will include the effect of any local modification in the working area, but not any variables/customizations that are used in specific csv files for a given analysis, so if these need to be included in the sync they have to be imported in the script.
-
-# Processing samples
-See the [Submitting Jobs page](SubmittingJobs) for instructions on how to use batch scripts for processing samples.
 
