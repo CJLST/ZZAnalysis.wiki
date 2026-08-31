@@ -1,6 +1,6 @@
 # General information
 
-A simple nanoAOD framework to implement the H4l selection, based on nanoAODTools, is maintained branch [Run3](https://github.com/CJLST/ZZAnalysis/tree/Run3). See [this page](https://github.com/CJLST/ZZAnalysis/wiki/nanoAOD-analysis-framework) for details.
+A simple nanoAOD framework to implement the H4l selection, based on nanoAODTools, is maintained branch [Run3](https://github.com/CJLST/ZZAnalysis/tree/Run3). See the [nanoAOD analysis framework](https://github.com/CJLST/ZZAnalysis/wiki/nanoAOD-analysis-framework) page for details.
 
 Information on **checking out the package** is given in the [project main page](https://github.com/CJLST/ZZAnalysis).
 
