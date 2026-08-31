@@ -4,15 +4,14 @@ Quick pointers:
 * The steering file is [NanoAnalysis/python/nanoZZ4lAnalysis.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/nanoZZ4lAnalysis.py). This specifies which modules are runs, cuts, etc.
 * To run local tests, sync etc, an example is provided in [ZZAnalysis/NanoAnalysis/test/runLocal.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/test/runLocal.py). (run with `./runLocal.py`)
 * For full production using condor batches, csv files are located in [ZZAnalysis/NanoAnalysis/test/prod](ZZAnalysis/NanoAnalysis/test/prod). Submission works in the same way as for the miniAOD framework (see [documentation](https://github.com/CJLST/ZZAnalysis/wiki/SubmittingJobs)).
-
 **IMPORTANT**: contrary to what happens with the miniAOD tree maker, they python executable in the batch scripts depends directly on the .py code 
 in the working area. **The py code should therefore not be modified while production is being run**.
+* Corrections and calibrations are applied during processing: see the [Corrections and calibrations](Corrections_and_calibrations) page.
 
-## Output tree format
-Output files are nanoAOD files, **skimmed **to keep only interesting events (for the signal or control region, **filtered** to include only the variables relevant to the analysis, and **extended** with additional variables for leptons, FSR, ZZ candidates, Z candidates, ZLL and ZL control regions. 
-The full documentation the tree content is available [in this auto-generated file](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/test/ZZ4lNanoDoc.md).**
+## `Event` tree format
+Output files are nanoAOD files, **skimmed** to keep only interesting events (for the signal or control region, **filtered** to include only the variables relevant to the analysis, and **extended** with additional variables for leptons, FSR, ZZ candidates, Z candidates, ZLL and ZL control regions. 
 
-Details on additional variables in the Events tree:
+The **full documentation** of the tree content is available [in this auto-generated file](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/test/ZZ4lNanoDoc.md). Additional details:
 
 #### Signal region candidates ([ZZCand](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/test/ZZ4lNanoDoc.md#zzcand) block)
 Filled in [ZZFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/ZZFiller.py).
@@ -106,6 +105,10 @@ The sum of weights for all events is stored in the Runs tree in the nanoAOD file
 A helper to extract the normalization is available [here](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/tools.py#L82).
 
 Cf [usage example](https://github.com/CJLST/ZZAnalysis/blob/02d116c45c56da8be40c8e4d9f7119f10dcc0fe5/NanoAnalysis/test/NanoPlotter/H4l_fill.py#L78).
+
+## The `AllEvents` tree
+For MC signals, it is often required to keep selected generator-level information on all events, with no filtering or selection (e.g. for fiducial studies, reweighting etc.) To avoid keeping in the trees all reco-level quantities for all events, which would result in very large trees, selected information is cloned in a separate tree, `AllEvents`, for all events.
+
 
 ## Re-producing nanoAODs from miniAODs
 For testing and development, it may be necessary to privately produce nanoAODs with additions/changes. Instructions are available [here](https://gitlab.cern.ch/cms-nanoAOD/nanoaod-doc/-/wikis/Instructions/Private%20production). 
