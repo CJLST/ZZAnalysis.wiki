@@ -8,15 +8,15 @@ Notes:
 | Correction                        | Set up in | correctionlib module | 16   | 17  | 18  | 22  | 23  | 24  | 25  | Notes      |
 | ---                            | ---       | ---                  | ---  | --- | --- | --- | --- | --- | --- | ---        |
 | PU weight                      | [puWeightProducer.py](github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/modules/puWeightProducer.py) | [puWeightProducer.py](github.com/cms-cat/nanoAOD-tools-modules/blob/master/python/modules/puWeightProducer.py) | H | H | H | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |  | 
-| Electron scale/smearing        | [eleScaleResProducer.py](github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/modules/eleScaleResProducer.py) | [eleScaleRes.py](github.com/cms-cat/nanoAOD-tools-modules/blob/master/python/modules/eleScaleRes.py) |  |  |  |  |  |  
-| Muon scale/smearing (Run2)     | [muonScaleResProducer_Rochester.py](github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/modules/muonScaleResProducer_Rochester.py) | - |  |  |  | - | - | - | - | Single syst for scale/smear |
-| Muon scale/smearing (Run3)     | [muonScaleResProducer.py](github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/modules/muonScaleResProducer.py) | [muonScaleRes.py](github.com/cms-cat/nanoAOD-tools-modules/blob/master/python/modules/muonScaleRes.py) | - | - | - |  |  |  |
-| Electron efficiency SFs        |  | - |  | H | H | H | H |  |
-| Muon efficiency SF (cut-based) |  | - | H |  |  |  |  |  |
-| Muon efficiency SF (MVA)       |  | - |  |  |  |  |  |  |
+| Electron SS        | [eleScaleResProducer.py](github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/modules/eleScaleResProducer.py) | [eleScaleRes.py](github.com/cms-cat/nanoAOD-tools-modules/blob/master/python/modules/eleScaleRes.py) |  |  |  |  |  |  
+| Muon SS (Run2)     | [muonScaleResProducer_Rochester.py](github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/modules/muonScaleResProducer_Rochester.py) | - |  |  |  | - | - | - | - | Single syst for scale/smear |
+| Muon SS (Run3)     | [muonScaleResProducer.py](github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/modules/muonScaleResProducer.py) | [muonScaleRes.py](github.com/cms-cat/nanoAOD-tools-modules/blob/master/python/modules/muonScaleRes.py) | - | - | - |  |  |  |
+| Electron SFs        |  | - | H | H | H | H | H | H | ❌ |  |  
+| Muon SF (cut-based) |  | - | H | H | H | H | H | H | ❌ |  |
+| Muon SF (MVA)       |  | - | ❌ | ❌ | ❌ | H | H | H  | ❌ |  |
 | Jet ID                         |  |  |  |  |  |  |  |  |
 | Jet veto maps                  |  |  |  |  |  |  |  |  |
-| Jet scale/smearing             |  |  |  |  |  |  |  |  |
+| Jet SS             |  |  |  |  |  |  |  |  |
 | b-tagging                      |  |  |  |  |  |  |  |  |
 
 
