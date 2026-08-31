@@ -119,7 +119,10 @@ cmsDriver.py NANO -s NANO --mc --conditions ${GT} --era ${ERA} --eventcontent NA
 
 This produces a configuration `NANO_NANO.py` that can be edited to set the input sample and run with `cmsRun`.
 
+## Synchronization
+In order to run synchronization as described in [the sync wiki page](https://twiki.cern.ch/twiki/bin/viewauth/CMS/HiggsZZ4lRunIII#Synchronization_Exercise), customize and run the script [runSync.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/test/runSync.py). This produces a trimmed-down tree `ZZ4lSync.root` and the corresponding html documentation file, `ZZ4lSync.html`
 
+**Important:** Please note that the result will include the effect of any local modification in the working area, but not any variables/customizations that are used in specific csv files for a given analysis, so if these need to be included in the sync they have to be imported in the script.
 
 
 
