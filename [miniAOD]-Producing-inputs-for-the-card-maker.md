@@ -1,5 +1,7 @@
 Documentation for the scripts to compute yields, fit shapes, and all inputs for combination, under test/CombInputs.
 
+**NOTE: INFORMATION IN THIS PAGE IS RELATED TO OLD ANALYSES AND KEP ONLY FOR HISTORICAL REFERENCE.**
+
 ### Signal and irreducible background yields
 
 This relies on the prepareYields.C macro, located in test/CombInputs.
