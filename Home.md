@@ -24,15 +24,3 @@ In order to run synchronization as described in [the sync wiki page](https://twi
 # Processing samples
 See the [Submitting Jobs page](SubmittingJobs) for instructions on how to use batch scripts for processing samples.
 
-# Old (Run2) miniAOD framework
-Steering of the canidate building code is controlled by a single .py file, [AnalysisStep/test/MasterPy/ZZ4lAnalysis.py](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/MasterPy/ZZ4lAnalysis.py), which contains all cuts and selection criteria. This .py produces a transient collection of CompositeCandidates, which contains ZZ candidates passing the full selection, with additional information attached as userFloats.
-
-Information from this collection can be collected with standard CMSSW analysis modules, either to fill histograms directly or to fill trees with more compact information. A simple tree builder is implemented in [AnalysisStep/test/Ntuplizers/HZZ4lNtupleMaker.cc](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/Ntuplizers/HZZ4lNtupleMaker.cc). 
-The standard configuration of the tree builder is given in [AnalysisStep/test/analyzer.py](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/anayzer.py).
-
-## Run2 Synchronization in miniAOD framework
-In order to run synchronization as described in [the sync wiki page](https://twiki.cern.ch/twiki/bin/viewauth/CMS/HiggsZZ4l2015Sync), the file [AnalysisStep/test/analyzer_7XSync.py](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/test/analyzer_7XSync.py) can be run interactively. This produces one tree (ZZ4lAnalysis.root). The script AnalysisStep/test/synchronizer.py runs on the tree and produces the synchronization file. A second script `synchronizerCR.py` produces sync files for CRs (DY sync samples should be selected, and filling of CRs must be activated in analyzer_7XSync.py for this purpose).
-
-Note that categorization is computed by the script based on the information stored in the tree. This is based on the code in [AnalysisStep/interface/Category.h](https://github.com/CJLST/ZZAnalysis/blob/miniAOD_74X/AnalysisStep/interface/Category.h). Please check `synchronizerCR.py` to see how it is called.
-
-
