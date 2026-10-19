@@ -1,6 +1,6 @@
 This page lists "official" CJLST tree sets for different results and the corresponding settings.
 
-**Tree paths** are relative to the CJLST EOS area.
+**Tree paths** are relative to the CJLST EOS area `/eos/cms/store/group/phys_higgs/cmshzz4l/cjlst/`
 
 ## MiniAOD tree sets
 | CADI line(s) | tree path | Branch| ZZAnalysis tag or commit ID | custom settings| notes |
@@ -16,3 +16,4 @@ This page lists "official" CJLST tree sets for different results and the corresp
 | - | - | - | - | - | - |
 | [HIG-24-013](https://cms.cern.ch/iCMS/analysisadmin/cadilines?line=HIG-24-013) | `RunIII_byZ1Z2/240820`| [Run3](https://github.com/CJLST/ZZAnalysis/tree/Run3/) | [HIG-24-013](https://github.com/CJLST/ZZAnalysis/tree/HIG-24-013) (id: 1d3c7b6) | Best cand by Z1/Z2 | Final |
 | [HIG-25-015](https://cms.cern.ch/iCMS/analysisadmin/cadilines?id=3064&ancode=HIG-25-015&tp=an&line=HIG-25-015) | `RunIII_byZ1Z2/031125`| [Run3](https://github.com/CJLST/ZZAnalysis/tree/Run3/) | [HIG-25-015](https://github.com/CJLST/ZZAnalysis/tree/Run3) (id: a3d06bb) | Best cand by Z1/Z2 | 2022 + 2023 - Not final |
+| STXS@Run3 | `HIG-26-STXS`| [Run3](https://github.com/CJLST/ZZAnalysis/tree/Run3/) | [HIG-25-015](https://github.com/CJLST/ZZAnalysis/tree/Run3) | Best cand by KD | In progress. See the README in the differeent sets for details |
