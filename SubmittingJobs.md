@@ -136,7 +136,7 @@ Otherwise, the string "prefix+dataset" is assumed to be an EOS/xrootd path to a 
 **splitLevel**: number of files per job.<br>
 **::variables**: list of additional python variables to be set for this specific sample. Special variables:<br/>
 `PD`: Primary dataset in data (Muon, EGamma, etc); determines trigger requirements to be applied. If not set or empty, the sample is assumed to be MC.
-Use `Any` to apply the OR of all triggers in data.<br/>
+Use `any` to apply the OR of all triggers in data.<br/>
 **::pyFragments**: list of additional python snippets to be loaded for this specific sample (eg json); assumed to be found in the pyFragments subdir.<br>
 **comment**: A text comment
 
