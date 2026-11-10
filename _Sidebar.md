@@ -2,6 +2,7 @@
 
 ### User Guide
 * [nanoAOD analysis framework](nanoAOD-analysis-framework)
+* [Corrections and calibrations](Corrections-and-calibrations)
 * [Central tree sets](Central-tree-sets)
 * [Submitting Jobs](SubmittingJobs)
 
