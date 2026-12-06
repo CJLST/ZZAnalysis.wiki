@@ -61,6 +61,31 @@ These are filled in [lepFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run3
 * `[Muon|Electron]_passIso`: lepton passes isolation. This is currently always true for electrons since isolation is included in the electron BDT)
 * `[Muon|Electron]_pfRelIso03FsrCorr`: isolation value
 * `[Muon|Electron]_fsrPhotonIdx`: index of associated photon in the FSR collection (overridin the original association in input nanoAODs)
+* `[Muon|Electron]_dataMC*`: data/MC scale factor and systematics. These is filled in [lepDataMCWeight.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/lepDataMCWeight.py)
+
+
+#### `Lepton` collection
+Given that lepton indices in ZZ, Z and ZL collections refer to the merged Electron+Muon collection, a subset of lepton branches is copied in the `Lepton` collection so that it can be referenced directly. 
+
+#### `Jets` collection 
+Filled in [jetFiller.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/jetFiller.py).
+A set of variable is added for quick selection of Jets and retrieval of jet-related info:
+* `Jet_ZZId`: jet pass ID criteria (`TightID + TightLeptonVeto + |eta| < 5`)
+* `Jet_ptThreshold`: jet pass the pT threshold (30 GeV except for some forward regions in some eras where this is raised to 50 according to JME recommendations)
+* `Jet_ZZMask`: Jet cleaning. If interpreted as a bool, True = jet overlaps with a P lepton, or with the F leptons of all CR candidates present in the event ("inclusive" cleaning).
+The value can also be interpreted a bitmask in ZLL CR, so that it is possible to clean only jets that overlap with F leptons of one specific CR candidate (as well as all P leptons in the event); for this purpose, jets with `Jet_ZZMask&(1|1<<CR_BIT)` should be discarded, where CR_BIT is: 2 for SS CR; 3 for 2P2F CR; 4 for 3P1F CR.  
+
+The standard jet selection should therefore be: 
+
+```Jet_ZZId and Jet_pt>Jet_ptThreshold and Jet_ZZMask&(1|1<<CR_bit)``` 
+
+"Inclusive" CR cleaning is an acceptable approximation, with slight over-cleaning in events that contain ZLL candidates in different CRs; it corresponds to: 
+
+```Jet_ZZId and Jet_pt>Jet_ptThreshold and bool(Jet_ZZMask)```
+ 
+The following per-event variables are also pre-computed for jets passing the above requirements with "inclusive" cleaning of CRs):
+* `nCleanedJetsPt30`: number of jets
+* `JetLeadingIdx`, `JetSubleadingIdx`: index of leading and subleading jets
 
 #### Trigger selection info 
 Filled in [triggerAndSkim.py](https://github.com/CJLST/ZZAnalysis/blob/Run3/NanoAnalysis/python/triggerAndSkim.py)
